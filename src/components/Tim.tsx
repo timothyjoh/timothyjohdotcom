@@ -19,6 +19,13 @@ export const Tim = () => {
 			</dd>
 			<dt>Focus</dt>
 			<dd>E-learning (19 years), RAG + Agents (2 years)</dd>
+
+			<dt>Links</dt>
+			<dd>
+				<a href="https://curiousagents.substack.com/">Blog</a> |{' '}
+				<a href="https://x.com/timojhnsn">X</a> |{' '}
+				<a href="https://www.linkedin.com/in/timothywjohnson/">LinkedIn</a>
+			</dd>
 		</dl>
 	);
 };
