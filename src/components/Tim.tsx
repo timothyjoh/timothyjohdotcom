@@ -18,7 +18,7 @@ export const Tim = () => {
 				frameworks for AI.
 			</dd>
 			<dt>Focus</dt>
-			<dd>E-learning (19 years), RAG + Agents (2 years)</dd>
+			<dd>E-learning (22 years), RAG + Agents (3 years)</dd>
 
 			<dt>Links</dt>
 			<dd>
