@@ -22,8 +22,8 @@ export const Tim = () => {
 
 			<dt>Links</dt>
 			<dd>
-				<a href="https://curiousagents.substack.com/">Blog</a> |{' '}
-				<a href="https://x.com/timojhnsn">X</a> |{' '}
+				<a href="https://curiousagents.substack.com/">Curiousagents Substack</a> |{' '}
+				<a href="https://x.com/timojhnsn">Twitter</a> |{' '}
 				<a href="https://www.linkedin.com/in/timothywjohnson/">LinkedIn</a>
 			</dd>
 		</dl>
