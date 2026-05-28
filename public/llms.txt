@@ -26,7 +26,11 @@ Short version: Making agentic systems auditable enough to trust.
 
 ## Topics
 
-AI agents, agent memory, RAG, trustworthy agentic systems, autonomous software development, agentic SDLC, verification, human review, learning platforms, TypeScript, Python, cloud architecture.
+AI agents, agent memory, RAG, trustworthy agentic systems, autonomous software development, agentic SDLC, verification, human review, learning platforms, enterprise content delivery, conversational UI, platform architecture, TypeScript, Python, cloud architecture.
+
+## Experience signal
+
+Tim has led product/platform engineering at Richardson; served as Principal Software Engineer and Consulting CTO at Blackbird Studios; led LMS/platform architecture at Scitent including major migrations and multi-tenant services; and founded/led software consultancies focused on e-learning, custom platforms, and digital products.
 
 ## Flagship project
 

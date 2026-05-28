@@ -18,9 +18,18 @@
     "verification",
     "human-reviewable automation",
     "learning platforms",
+    "enterprise content delivery",
+    "conversational UI",
+    "platform architecture",
     "TypeScript",
     "Python",
     "cloud architecture"
+  ],
+  "experienceHighlights": [
+    "Director of Engineering at Richardson, leading product/platform engineering for next-generation content delivery systems",
+    "Principal Software Engineer and Consulting CTO at Blackbird Studios, leading client-facing architecture and engineering teams",
+    "Lead Application Developer at Scitent, including Rails platform migration with tens of millions of records and multi-tenant service architecture",
+    "Founder/CTO background across e-learning platforms, custom software, digital products, and technical consulting"
   ],
   "links": {
     "github": "https://github.com/timothyjoh",
