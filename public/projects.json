@@ -4,8 +4,8 @@
     "url": "https://www.timothyjoh.com/projects/cycle/",
     "repository": "https://github.com/timothyjoh/cycle",
     "status": "active",
-    "description": "A repo-local production cell for autonomous software development: triage, workflow execution, verification, and reviewable commits with audit trails.",
-    "topics": ["AI agents", "autonomous software development", "agentic SDLC", "developer tools", "verification"]
+    "description": "A repo-local proof point for auditable, trustworthy agentic systems: bounded workflows, verification, human review, and inspectable artifacts.",
+    "topics": ["AI agents", "trustworthy agentic systems", "autonomous software development", "agentic SDLC", "verification", "human review"]
   },
   {
     "name": "cc-pipeline",

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Tim Johnson — Durable AI Agents</title>
+  <title id="title">Tim Johnson — Trustworthy Agentic Systems</title>
   <desc id="desc">Open graph image for Timothy Johnson public profile.</desc>
   <defs>
     <radialGradient id="g1" cx="20%" cy="15%" r="70%">
@@ -19,8 +19,8 @@
     <path d="M120 0v630M240 0v630M360 0v630M480 0v630M600 0v630M720 0v630M840 0v630M960 0v630M1080 0v630"/>
   </g>
   <text x="90" y="155" fill="#61dca3" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="3">TIM JOHNSON</text>
-  <text x="90" y="285" fill="#f4f7fb" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="900">Durable AI agents</text>
-  <text x="90" y="370" fill="#f4f7fb" font-family="Inter, Arial, sans-serif" font-size="76" font-weight="900">for software teams.</text>
-  <text x="90" y="470" fill="#aab5c5" font-family="Inter, Arial, sans-serif" font-size="34">Making coding agents auditable enough to trust.</text>
+  <text x="90" y="285" fill="#f4f7fb" font-family="Inter, Arial, sans-serif" font-size="70" font-weight="900">Auditable, trustworthy</text>
+  <text x="90" y="370" fill="#f4f7fb" font-family="Inter, Arial, sans-serif" font-size="70" font-weight="900">agentic systems.</text>
+  <text x="90" y="470" fill="#aab5c5" font-family="Inter, Arial, sans-serif" font-size="34">Making AI systems inspectable enough to trust.</text>
   <text x="90" y="535" fill="#ffd36e" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">agent memory · RAG · verification · autonomous SDLC</text>
 </svg>

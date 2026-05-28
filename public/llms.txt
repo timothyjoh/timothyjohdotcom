@@ -1,16 +1,16 @@
 # Timothy Johnson
 
-> Durable AI agents for real software teams.
+> Auditable, trustworthy agentic systems.
 
-Tim Johnson is a Director of Engineering building auditable AI-agent workflows for real repositories. He works on agent memory, RAG, verification, reflection, and repo-local autonomous software delivery.
+Tim Johnson is a Director of Engineering building auditable, trustworthy agentic systems. He works on agent memory, RAG, verification, reflection, and human-reviewable workflows that make AI systems inspectable enough to trust.
 
 Canonical site: https://www.timothyjoh.com/
 
 ## Primary positioning
 
-Veteran engineering leader building auditable agentic software-development workflows for real repositories.
+Veteran engineering leader building auditable, trustworthy agentic systems for real software teams.
 
-Short version: Making coding agents auditable enough to trust.
+Short version: Making agentic systems auditable enough to trust.
 
 ## Useful links
 
@@ -26,10 +26,10 @@ Short version: Making coding agents auditable enough to trust.
 
 ## Topics
 
-AI agents, agent memory, RAG, autonomous software development, agentic SDLC, auditable coding agents, verification, human review, learning platforms, TypeScript, Python, cloud architecture.
+AI agents, agent memory, RAG, trustworthy agentic systems, autonomous software development, agentic SDLC, verification, human review, learning platforms, TypeScript, Python, cloud architecture.
 
 ## Flagship project
 
-cycle is a repo-local production cell for autonomous software development. It explores how agents can take issues and briefs through triage, planning, implementation, review, fixes, verification, and commits while leaving an audit trail humans can inspect.
+cycle is the flagship public proof point for this thesis. It is a repo-local production cell for autonomous software development, used to test bounded workflows, verification, human review, and inspectable artifacts in a real SDLC context.
 
 Repository: https://github.com/timothyjoh/cycle
