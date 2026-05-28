@@ -13,12 +13,17 @@
     "AI agents",
     "agent memory",
     "RAG",
+    "AI coaching platforms",
     "autonomous software development",
     "agentic SDLC",
     "verification",
     "human-reviewable automation",
     "learning platforms",
     "enterprise content delivery",
+    "enterprise data integrations",
+    "AWS CDK",
+    "AWS Glue",
+    "AWS Lambda",
     "conversational UI",
     "platform architecture",
     "TypeScript",
@@ -26,9 +31,10 @@
     "cloud architecture"
   ],
   "experienceHighlights": [
-    "Director of Engineering at Richardson, leading product/platform engineering for next-generation content delivery systems",
-    "Principal Software Engineer and Consulting CTO at Blackbird Studios, leading client-facing architecture and engineering teams",
-    "Lead Application Developer at Scitent, including Rails platform migration with tens of millions of records and multi-tenant service architecture",
+    "Director of Engineering at Richardson, leading product/platform engineering across content delivery, enterprise data integrations, internal AI enablement, RAG workflows, and agentic coaching tools",
+    "Designed ETL pipelines using AWS CDK, Glue, and Lambda, and partnered with AWS on enterprise data warehouse architecture",
+    "Principal Software Engineer and Consulting CTO at Blackbird Studios, leading client-facing architecture across search, offline-capable PWAs, GraphQL, conversational UI, performance audits, and build-vs-buy decisions",
+    "Lead Application Developer at Scitent, including major Rails platform migrations, microservice decomposition, QA automation, CI, and serverless AWS architecture",
     "Founder/CTO background across e-learning platforms, custom software, digital products, and technical consulting"
   ],
   "links": {
