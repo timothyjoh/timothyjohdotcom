@@ -1,20 +1,159 @@
 ---
-import {CursorBattle} from '@/components/CursorBattle'
-import Welcome from '../components/Welcome.astro'
 import Layout from '../layouts/Layout.astro'
-import { SplashCursor } from "@/components/ui/splash-cursor"
 
-import { Tim } from '@/components/Tim'
+const personSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Timothy Johnson',
+	alternateName: ['Tim Johnson', 'timothyjoh', 'timojhnsn'],
+	url: 'https://www.timothyjoh.com/',
+	jobTitle: 'Director of Engineering',
+	worksFor: {
+		'@type': 'Organization',
+		name: 'Richardson',
+		url: 'https://www.richardson.com/'
+	},
+	knowsAbout: [
+		'AI agents',
+		'agent memory',
+		'RAG',
+		'autonomous software development',
+		'auditable coding agents',
+		'learning platforms',
+		'TypeScript',
+		'Python',
+		'cloud architecture'
+	],
+	sameAs: [
+		'https://github.com/timothyjoh',
+		'https://curiousagents.substack.com/',
+		'https://www.linkedin.com/in/timothywjohnson/',
+		'https://x.com/timojhnsn'
+	]
+};
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const websiteSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'Timothy Johnson',
+	url: 'https://www.timothyjoh.com/',
+	description: 'Public profile for Tim Johnson, an engineering leader building auditable AI-agent workflows for real software teams.'
+};
 ---
 
 <Layout>
-	<div class="static">
-		<CursorBattle client:only>
-			<Tim />
-		</CursorBattle>
-	</div>
-	<SplashCursor client:only />
+	<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+	<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+
+	<main class="site-shell">
+		<section class="hero section-grid" aria-labelledby="hero-title">
+			<div class="eyebrow">Tim Johnson · Director of Engineering · AI systems builder</div>
+			<h1 id="hero-title">I build durable AI agents for software teams.</h1>
+			<p class="hero-copy">
+				I work on agent memory, RAG, verification, reflection, and repo-local autonomous software delivery — turning AI from one-off chat sessions into long-lived collaborators with audit trails.
+			</p>
+			<div class="hero-actions" aria-label="Primary links">
+				<a class="button primary" href="https://github.com/timothyjoh/cycle">Explore cycle</a>
+				<a class="button" href="https://curiousagents.substack.com/">Read Curious Agents</a>
+				<a class="button" href="https://www.linkedin.com/in/timothywjohnson/">Connect on LinkedIn</a>
+			</div>
+			<ul class="cred-strip" aria-label="Credibility highlights">
+				<li>27 years on the web</li>
+				<li>22 years in learning platforms</li>
+				<li>Director of Engineering at <a href="https://www.richardson.com/">Richardson</a></li>
+				<li>TypeScript · Python · RAG · Agents</li>
+			</ul>
+		</section>
+
+		<section class="section-grid" aria-labelledby="what-i-build">
+			<p class="kicker">What I build</p>
+			<h2 id="what-i-build">Auditable agentic workflows for real codebases.</h2>
+			<div class="card-grid three">
+				<article class="card">
+					<h3>Agentic SDLC</h3>
+					<p>Repo-local workflows that take issues and briefs through triage, planning, implementation, verification, and reviewable commits.</p>
+				</article>
+				<article class="card">
+					<h3>Memory + grounding</h3>
+					<p>Systems that preserve context, retrieve evidence, and keep long-running agents anchored to the work instead of vibes.</p>
+				</article>
+				<article class="card">
+					<h3>Enterprise AI pragmatism</h3>
+					<p>Production-minded AI for learning, coaching, and software teams where reliability, privacy, and human review matter.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="feature section-grid" aria-labelledby="cycle-title">
+			<div>
+				<p class="kicker">Flagship project</p>
+				<h2 id="cycle-title">cycle: a repo-local production cell for autonomous software development.</h2>
+				<p>
+					cycle is an experiment in making coding agents auditable enough to trust. It turns issues and freeform briefs into scoped work cycles, runs agent workflows, verifies output, and leaves a paper trail a human can inspect.
+				</p>
+			</div>
+			<div class="proof-list" aria-label="cycle capabilities">
+				<div><strong>Input</strong><span>issues, briefs, tracker tickets</span></div>
+				<div><strong>Workflow</strong><span>triage → plan → build → review → fix → verify</span></div>
+				<div><strong>Output</strong><span>reviewable commits, logs, docs, failure notes</span></div>
+				<div><strong>Why it matters</strong><span>agents need boundaries, evidence, and audit trails before teams can trust them</span></div>
+			</div>
+			<div class="link-row">
+				<a href="/projects/cycle/">Read the project page</a>
+				<a href="https://github.com/timothyjoh/cycle">View on GitHub</a>
+			</div>
+		</section>
+
+		<section class="section-grid" aria-labelledby="writing-title">
+			<p class="kicker">Writing</p>
+			<h2 id="writing-title">Curious Agents: field notes on durable AI agents.</h2>
+			<p class="section-copy">
+				I write about AI systems that remember, retrieve, reflect, verify, and improve — especially where agents meet real software delivery and human judgment.
+			</p>
+			<div class="card-grid">
+				<a class="card link-card" href="https://curiousagents.substack.com/p/the-agent-memory-problem-nobody-is">
+					<span>The Agent Memory Problem Nobody Is Solving</span>
+					<small>Why user relationships, context, and memory portability matter.</small>
+				</a>
+				<a class="card link-card" href="https://curiousagents.substack.com/p/experiments-in-building-an-automatic">
+					<span>Experiments in Building an Automatic Software Factory</span>
+					<small>What happens when agentic coding workflows meet actual process.</small>
+				</a>
+				<a class="card link-card" href="https://curiousagents.substack.com/p/12-hours-vs-2-weeks-what-i-learned">
+					<span>12 Hours vs. 2 Weeks</span>
+					<small>A candid look at AI-assisted rewrites and why “fast” is not the same as “shippable.”</small>
+				</a>
+			</div>
+		</section>
+
+		<section class="section-grid" aria-labelledby="proof-title">
+			<p class="kicker">Proof surfaces</p>
+			<h2 id="proof-title">Where to inspect the work.</h2>
+			<div class="card-grid three">
+				<a class="card link-card" href="https://github.com/timothyjoh">
+					<span>GitHub</span>
+					<small>Code, experiments, agentic SDLC tools, and public project history.</small>
+				</a>
+				<a class="card link-card" href="https://github.com/timothyjoh/cc-pipeline">
+					<span>cc-pipeline</span>
+					<small>Archived predecessor to cycle and a useful record of lessons learned.</small>
+				</a>
+				<a class="card link-card" href="/profile.json">
+					<span>Machine-readable profile</span>
+					<small>Structured facts for agents, crawlers, and people who enjoy tidy metadata.</small>
+				</a>
+			</div>
+		</section>
+
+		<footer class="site-footer">
+			<p>Timothy Johnson · building practical AI systems that leave receipts.</p>
+			<nav aria-label="Footer links">
+				<a href="https://github.com/timothyjoh">GitHub</a>
+				<a href="https://curiousagents.substack.com/">Substack</a>
+				<a href="https://www.linkedin.com/in/timothywjohnson/">LinkedIn</a>
+				<a href="https://x.com/timojhnsn">X</a>
+				<a href="/llms.txt">llms.txt</a>
+			</nav>
+		</footer>
+	</main>
 </Layout>

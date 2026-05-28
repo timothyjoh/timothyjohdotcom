@@ -1,0 +1,86 @@
+---
+import Layout from '../../layouts/Layout.astro'
+
+const softwareSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareSourceCode',
+	name: 'cycle',
+	codeRepository: 'https://github.com/timothyjoh/cycle',
+	programmingLanguage: ['TypeScript'],
+	author: {
+		'@type': 'Person',
+		name: 'Timothy Johnson',
+		url: 'https://www.timothyjoh.com/'
+	},
+	description: 'A repo-local production cell for autonomous software development: triage, workflow execution, verification, and reviewable commits with audit trails.',
+	keywords: ['AI agents', 'autonomous software development', 'agentic SDLC', 'developer tools', 'audit trail']
+};
+---
+
+<Layout
+	title="cycle — Auditable Agentic Software Development"
+	description="cycle is Tim Johnson's repo-local production cell for autonomous software development: issues and briefs become planned, verified, reviewable commits with an audit trail."
+	canonicalPath="/projects/cycle/"
+>
+	<script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+
+	<main class="site-shell project-page">
+		<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">← Home</a></nav>
+
+		<section class="hero section-grid">
+			<p class="eyebrow">Flagship project</p>
+			<h1>cycle makes coding agents auditable enough to trust.</h1>
+			<p class="hero-copy">
+				cycle is a repo-local production cell for autonomous software development. It explores how agents can take issues and briefs through a disciplined delivery loop — triage, plan, build, review, fix, verify — while leaving artifacts humans can inspect.
+			</p>
+			<div class="hero-actions">
+				<a class="button primary" href="https://github.com/timothyjoh/cycle">View cycle on GitHub</a>
+				<a class="button" href="https://curiousagents.substack.com/p/experiments-in-building-an-automatic">Read the origin story</a>
+			</div>
+		</section>
+
+		<section class="section-grid two-column" aria-labelledby="problem-title">
+			<div>
+				<p class="kicker">Problem</p>
+				<h2 id="problem-title">Interactive coding agents are impressive. Repeated software delivery is harder.</h2>
+			</div>
+			<p>
+				Real repositories have hidden conventions, stale tests, messy context, partial requirements, rate limits, long-running work, and human review needs. A useful agentic SDLC system needs more than generation: it needs state, artifacts, verification, failure handling, and clear boundaries.
+			</p>
+		</section>
+
+		<section class="section-grid" aria-labelledby="workflow-title">
+			<p class="kicker">Workflow</p>
+			<h2 id="workflow-title">From brief to reviewable work.</h2>
+			<ol class="timeline">
+				<li><strong>Intake</strong><span>Capture issues, freeform asks, or tracker tickets inside the repo.</span></li>
+				<li><strong>Triage</strong><span>Clarify scope, classify risk, and choose the appropriate workflow.</span></li>
+				<li><strong>Plan</strong><span>Turn intent into a concrete task sequence with expected verification.</span></li>
+				<li><strong>Execute</strong><span>Run agent workflows against local code and project context.</span></li>
+				<li><strong>Verify</strong><span>Run checks, capture failures, retry safely, and stop when evidence is missing.</span></li>
+				<li><strong>Review</strong><span>Produce commits, notes, logs, and artifacts a human can audit.</span></li>
+			</ol>
+		</section>
+
+		<section class="section-grid" aria-labelledby="principles-title">
+			<p class="kicker">Engineering principles</p>
+			<h2 id="principles-title">Autonomy needs receipts.</h2>
+			<div class="card-grid three">
+				<article class="card"><h3>Repo-local by default</h3><p>The system should live close to the code, docs, tests, and conventions it needs.</p></article>
+				<article class="card"><h3>Human-reviewable output</h3><p>Agents should produce artifacts that explain what changed, why, how it was verified, and what still needs attention.</p></article>
+				<article class="card"><h3>Failure is a first-class state</h3><p>Blocked work, failed verification, rate limits, and uncertainty should be visible instead of hidden behind optimism.</p></article>
+			</div>
+		</section>
+
+		<section class="section-grid two-column" aria-labelledby="status-title">
+			<div>
+				<p class="kicker">Status</p>
+				<h2 id="status-title">Active experiment, not magic.</h2>
+			</div>
+			<div class="copy-stack">
+				<p>cycle is an active public project and the successor to <a href="https://github.com/timothyjoh/cc-pipeline">cc-pipeline</a>. It is where I test what it takes to make autonomous software work boring enough to trust.</p>
+				<p>The interesting parts are not just happy-path demos. They are audit trails, restarts, verification failures, scope control, and the social contract between agents and the humans responsible for the work.</p>
+			</div>
+		</section>
+	</main>
+</Layout>

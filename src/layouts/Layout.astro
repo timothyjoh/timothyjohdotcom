@@ -5,16 +5,50 @@ import '@fontsource-variable/lora';
 import '@fontsource/kalam';
 import '@fontsource-variable/comfortaa';
 
+interface Props {
+	title?: string;
+	description?: string;
+	canonicalPath?: string;
+	image?: string;
+}
+
+const {
+	title = 'Tim Johnson — Durable AI Agents for Software Teams',
+	description = 'Tim Johnson is a Director of Engineering building auditable AI-agent workflows for real software teams: agent memory, RAG, verification, and autonomous software delivery.',
+	canonicalPath = '/',
+	image = '/og-image.svg',
+} = Astro.props;
+
+const siteUrl = 'https://www.timothyjoh.com';
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const imageUrl = new URL(image, siteUrl).toString();
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta name="generator" content={Astro.generator} />
-		<title>Timothy Johnson Bio - JS/TS/Python Web Developer + AI Engineer. </title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#05070d" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={imageUrl} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@timojhnsn" />
+		<meta name="twitter:creator" content="@timojhnsn" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={imageUrl} />
+
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />
@@ -26,7 +60,7 @@ import '@fontsource-variable/comfortaa';
 	body {
 		margin: 0;
 		width: 100%;
-		height: 100%;
+		min-height: 100%;
 	}
 	.font-sans {
 		font-family: 'Inter Variable', sans-serif;

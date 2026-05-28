@@ -1,0 +1,33 @@
+{
+  "name": "Timothy Johnson",
+  "alternateNames": ["Tim Johnson", "timothyjoh", "timojhnsn"],
+  "url": "https://www.timothyjoh.com/",
+  "title": "Director of Engineering",
+  "worksFor": {
+    "name": "Richardson",
+    "url": "https://www.richardson.com/"
+  },
+  "positioning": "Veteran engineering leader building auditable agentic software-development workflows for real repositories.",
+  "shortPositioning": "Making coding agents auditable enough to trust.",
+  "focusAreas": [
+    "AI agents",
+    "agent memory",
+    "RAG",
+    "autonomous software development",
+    "agentic SDLC",
+    "verification",
+    "human-reviewable automation",
+    "learning platforms",
+    "TypeScript",
+    "Python",
+    "cloud architecture"
+  ],
+  "links": {
+    "github": "https://github.com/timothyjoh",
+    "cycle": "https://github.com/timothyjoh/cycle",
+    "substack": "https://curiousagents.substack.com/",
+    "linkedin": "https://www.linkedin.com/in/timothywjohnson/",
+    "x": "https://x.com/timojhnsn"
+  },
+  "updated": "2026-05-28"
+}

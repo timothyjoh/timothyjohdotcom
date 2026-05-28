@@ -1,0 +1,17 @@
+[
+  {
+    "name": "cycle",
+    "url": "https://www.timothyjoh.com/projects/cycle/",
+    "repository": "https://github.com/timothyjoh/cycle",
+    "status": "active",
+    "description": "A repo-local production cell for autonomous software development: triage, workflow execution, verification, and reviewable commits with audit trails.",
+    "topics": ["AI agents", "autonomous software development", "agentic SDLC", "developer tools", "verification"]
+  },
+  {
+    "name": "cc-pipeline",
+    "repository": "https://github.com/timothyjoh/cc-pipeline",
+    "status": "archived predecessor",
+    "description": "Earlier Claude Code pipeline experiment and predecessor to cycle.",
+    "topics": ["Claude Code", "agentic workflows", "software delivery"]
+  }
+]

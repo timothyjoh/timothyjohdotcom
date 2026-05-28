@@ -1,0 +1,35 @@
+# Timothy Johnson
+
+> Durable AI agents for real software teams.
+
+Tim Johnson is a Director of Engineering building auditable AI-agent workflows for real repositories. He works on agent memory, RAG, verification, reflection, and repo-local autonomous software delivery.
+
+Canonical site: https://www.timothyjoh.com/
+
+## Primary positioning
+
+Veteran engineering leader building auditable agentic software-development workflows for real repositories.
+
+Short version: Making coding agents auditable enough to trust.
+
+## Useful links
+
+- Homepage: https://www.timothyjoh.com/
+- cycle project page: https://www.timothyjoh.com/projects/cycle/
+- GitHub: https://github.com/timothyjoh
+- cycle repository: https://github.com/timothyjoh/cycle
+- Curious Agents: https://curiousagents.substack.com/
+- LinkedIn: https://www.linkedin.com/in/timothywjohnson/
+- X: https://x.com/timojhnsn
+- Machine-readable profile: https://www.timothyjoh.com/profile.json
+- Projects index: https://www.timothyjoh.com/projects.json
+
+## Topics
+
+AI agents, agent memory, RAG, autonomous software development, agentic SDLC, auditable coding agents, verification, human review, learning platforms, TypeScript, Python, cloud architecture.
+
+## Flagship project
+
+cycle is a repo-local production cell for autonomous software development. It explores how agents can take issues and briefs through triage, planning, implementation, review, fixes, verification, and commits while leaving an audit trail humans can inspect.
+
+Repository: https://github.com/timothyjoh/cycle
