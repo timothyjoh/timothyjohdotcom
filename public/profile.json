@@ -37,6 +37,16 @@
     "Lead Application Developer at Scitent, including major Rails platform migrations, microservice decomposition, QA automation, CI, and serverless AWS architecture",
     "Founder/CTO background across e-learning platforms, custom software, digital products, and technical consulting"
   ],
+  "bestFitAudiences": [
+    "Product, engineering, and enablement leaders moving AI from prototype to production",
+    "Teams building learning platforms, coaching systems, enterprise knowledge workflows, internal automation, or software delivery systems where AI output must be inspectable and reviewable"
+  ],
+  "whereTimHelps": [
+    "AI trust reviews for RAG and agent workflows",
+    "Agentic workflow architecture with durable state, explicit handoffs, human-reviewable artifacts, and escalation paths",
+    "RAG and knowledge-system diagnosis for retrieval quality, grounding, freshness, citations, and evaluation",
+    "AI/platform CTO judgment for build-vs-buy, architecture, vendor, delivery, and governance decisions"
+  ],
   "links": {
     "github": "https://github.com/timothyjoh",
     "cycle": "https://github.com/timothyjoh/cycle",

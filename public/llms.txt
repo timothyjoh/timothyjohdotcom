@@ -32,6 +32,17 @@ AI agents, agent memory, RAG, AI coaching platforms, trustworthy agentic systems
 
 Tim has led product/platform engineering at Richardson, including enterprise data integrations, AI enablement, RAG workflows, and agentic coaching tools; served as Principal Software Engineer and Consulting CTO at Blackbird Studios across search, offline-capable PWAs, GraphQL, conversational UI, and build-vs-buy architecture; led LMS/platform architecture at Scitent including major migrations, microservice decomposition, QA automation, CI, and serverless AWS architecture; and founded/led software consultancies focused on e-learning, custom platforms, digital products, and technical consulting.
 
+## Best-fit audience
+
+Tim is most useful to product, engineering, and enablement leaders moving AI from prototype to production, especially in learning platforms, coaching systems, enterprise knowledge workflows, internal automation, and software delivery.
+
+## Where Tim helps
+
+- AI trust reviews for RAG and agent workflows
+- Agentic workflow architecture with durable state, explicit handoffs, human-reviewable artifacts, and escalation paths
+- RAG and knowledge-system diagnosis for retrieval quality, grounding, freshness, citations, and evaluation
+- AI/platform CTO judgment for build-vs-buy, architecture, vendor, delivery, and governance decisions
+
 ## Flagship project
 
 cycle is the flagship public proof point for this thesis. It is a repo-local production cell for autonomous software development, used to test bounded workflows, verification, human review, and inspectable artifacts in a real SDLC context.
