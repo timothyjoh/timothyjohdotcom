@@ -15,19 +15,30 @@ const { data } = recipe
 const { Content } = await render(recipe)
 const hasNotes = Boolean(recipe.body?.trim())
 
-// The main source first, then any extra videos the page combines.
+// The main source first, then any extra sources the page combines.
 const sources = [
 	{ creator: data.creator, creatorHandle: data.creatorHandle, platform: data.platform, sourceUrl: data.sourceUrl },
 	...data.alsoFrom,
-].map((source) => ({
-	...source,
-	profileUrl: source.creatorHandle
-		? source.platform === 'TikTok'
-			? `https://www.tiktok.com/@${source.creatorHandle}`
-			: `https://www.instagram.com/${source.creatorHandle}/`
-		: undefined,
-}))
+].map((source) => {
+	const isVideo = source.platform !== 'Website'
+	return {
+		...source,
+		isVideo,
+		// Social handles only mean something on the video platforms.
+		profileUrl:
+			isVideo && source.creatorHandle
+				? source.platform === 'TikTok'
+					? `https://www.tiktok.com/@${source.creatorHandle}`
+					: `https://www.instagram.com/${source.creatorHandle}/`
+				: undefined,
+		buttonLabel: isVideo ? `Watch the original on ${source.platform}` : 'Read the original recipe',
+		combinedButtonLabel: isVideo
+			? `Watch ${source.creator} on ${source.platform}`
+			: `Read ${source.creator}'s recipe`,
+	}
+})
 const combined = sources.length > 1
+const allVideos = sources.every((source) => source.isVideo)
 const platforms = [...new Set(sources.map((source) => source.platform))].join(' / ')
 
 // Loose strings collect into an unheaded group; headed sub-lists stay as written.
@@ -74,7 +85,7 @@ for (const entry of data.ingredients) {
 			<div class="hero-actions">
 				{sources.map((source, index) => (
 					<a class:list={['button', { primary: index === 0 }]} href={source.sourceUrl} rel="noopener">
-						{combined ? `Watch ${source.creator} on ${source.platform}` : `Watch the original on ${source.platform}`}
+						{combined ? source.combinedButtonLabel : source.buttonLabel}
 					</a>
 				))}
 			</div>
@@ -122,7 +133,7 @@ for (const entry of data.ingredients) {
 		<footer class="recipe-credit">
 			{combined ? (
 				<p>
-					Combined from videos by{' '}
+					Combined from {allVideos ? 'videos' : 'recipes'} by{' '}
 					{sources.map((source, index) => (
 						<>
 							{index > 0 && (index === sources.length - 1 ? ' and ' : ', ')}
@@ -131,12 +142,13 @@ for (const entry of data.ingredients) {
 							</a>
 						</>
 					))}
-					. Written down here so I can cook from it. Go watch and follow the creators.
+					. Written down here so I can cook from it. {allVideos ? 'Go watch and follow the creators.' : 'Go visit and follow the creators.'}
 				</p>
 			) : (
 				<p>
 					Recipe by {data.creator}{data.creatorHandle && ` (@${data.creatorHandle})`}. Written down here from
-					<a href={data.sourceUrl} rel="noopener">the original {data.platform} video</a> so I can cook from it. Go watch and follow the creator.
+					<a href={data.sourceUrl} rel="noopener">{allVideos ? `the original ${data.platform} video` : 'the original recipe page'}</a> so I can cook from it.
+					{allVideos ? 'Go watch and follow the creator.' : 'Go read the full version on their site.'}
 				</p>
 			)}
 		</footer>

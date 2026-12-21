@@ -2,6 +2,9 @@ import { defineCollection, z } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { RECIPE_CATEGORIES } from './lib/recipe-categories'
 
+// 'Website' is a recipe written up on the creator's own site, with no video.
+const platform = z.enum(['Instagram', 'TikTok', 'Website'])
+
 const recipes = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/recipes' }),
 	schema: z.object({
@@ -11,15 +14,15 @@ const recipes = defineCollection({
 		category: z.enum(RECIPE_CATEGORIES),
 		creator: z.string(),
 		creatorHandle: z.string().optional(),
-		platform: z.enum(['Instagram', 'TikTok']),
+		platform,
 		sourceUrl: z.string().url(),
-		// Extra source videos when one page combines several creators' methods.
+		// Extra sources when one page combines several creators' methods.
 		alsoFrom: z
 			.array(
 				z.object({
 					creator: z.string(),
 					creatorHandle: z.string().optional(),
-					platform: z.enum(['Instagram', 'TikTok']),
+					platform,
 					sourceUrl: z.string().url(),
 				})
 			)
