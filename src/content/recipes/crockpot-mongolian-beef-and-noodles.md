@@ -1,6 +1,7 @@
 ---
 title: Crockpot Mongolian Beef and Noodles
 summary: Thinly sliced chuck roast seared in butter, then slow cooked in a sweet and savory garlic ginger sauce. The sauce is thickened at the end and tossed with yakisoba noodles and green onions.
+category: Mains
 creator: Stephen Kina
 creatorHandle: 406_bbq
 platform: Instagram

@@ -1,6 +1,7 @@
 ---
 title: High Protein Beef Smash Tacos
 summary: Seasoned lean ground beef pressed thin onto corn tortillas and cooked beef side down, then flipped to crisp the tortilla. Each one is topped with a fried egg, quick guacamole, and pickled red onions.
+category: Mains
 creator: Ais
 creatorHandle: iceulu
 platform: Instagram

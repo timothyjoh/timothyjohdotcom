@@ -1,6 +1,7 @@
 ---
 title: Slow Braised Miso Garlic Beef
 summary: Chuck roast slow cooked in soy, miso, honey, garlic, and ginger until it shreds, served over white rice. Everything goes into the slow cooker at once.
+category: Mains
 creator: William Tan
 creatorHandle: bisongainz
 platform: Instagram

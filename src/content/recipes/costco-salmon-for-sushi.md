@@ -1,6 +1,7 @@
 ---
 title: Costco Salmon Cured for Sushi
 summary: A Costco salmon fillet turned into sushi and sashimi at home. The salt and sugar cure comes from one video and the wrap and freeze step comes from another.
+category: Mains
 creator: John
 creatorHandle: johngetsfit_
 platform: Instagram

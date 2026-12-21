@@ -1,6 +1,7 @@
 ---
 title: Brie and Cranberry Chicken
 summary: Chicken breast stuffed with Brie and cranberry sauce, wrapped in bacon and air fried, with garlic roast potatoes, broccoli, and gravy. A high protein festive dinner for one.
+category: Mains
 creator: Louise
 creatorHandle: healthylivingwithlou
 platform: Instagram

@@ -1,11 +1,14 @@
 import { defineCollection, z } from 'astro:content'
 import { glob } from 'astro/loaders'
+import { RECIPE_CATEGORIES } from './lib/recipe-categories'
 
 const recipes = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/recipes' }),
 	schema: z.object({
 		title: z.string(),
 		summary: z.string(),
+		// Section of the /recipes index this recipe is listed under.
+		category: z.enum(RECIPE_CATEGORIES),
 		creator: z.string(),
 		creatorHandle: z.string().optional(),
 		platform: z.enum(['Instagram', 'TikTok']),

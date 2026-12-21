@@ -1,6 +1,7 @@
 ---
 title: Lazy Girl Hamburger Helper
 summary: A one pan, high protein take on cheesy beef macaroni. Lean ground beef and protein pasta simmered together in bone broth and milk, finished with cream cheese and two cheddars.
+category: Mains
 creator: Samantha Kae
 creatorHandle: sammiikae
 platform: Instagram

@@ -1,6 +1,7 @@
 ---
 title: Mustard Dill Cauliflower Steaks with Horseradish Crumbs
 summary: Thick cauliflower steaks brushed with a mustard, lemon, and dill marinade and roasted until golden, served on a cheesy cauliflower purée made from the trimmings and topped with garlicky horseradish breadcrumbs.
+category: Sides
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

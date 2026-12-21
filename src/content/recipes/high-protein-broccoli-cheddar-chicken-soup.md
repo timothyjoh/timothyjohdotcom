@@ -1,6 +1,7 @@
 ---
 title: High Protein Broccoli Cheddar Chicken Soup
 summary: Broccoli cheddar soup made creamy with blended cottage cheese instead of cream. Bone broth, rotisserie chicken, and sharp cheddar push the protein up, and the cottage cheese goes in at the end so it stays smooth.
+category: Soups & Stews
 creator: Hannah Schmitz
 creatorHandle: hannahschmitzwellness
 platform: Instagram

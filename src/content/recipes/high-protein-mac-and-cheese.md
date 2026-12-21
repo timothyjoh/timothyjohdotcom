@@ -1,6 +1,7 @@
 ---
 title: High Protein Mac and Cheese
 summary: Baked macaroni and cheese with a sauce built on blended cottage cheese instead of cream. The pasta cooks in bone broth until it soaks it all up, then everything bakes under cheddar and Monterey Jack.
+category: Mains
 creator: Samantha Milton
 creatorHandle: smaller_sam.pcos
 platform: Instagram

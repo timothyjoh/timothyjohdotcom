@@ -1,6 +1,7 @@
 ---
 title: Ancestral Chicken Nuggets 2.0
 summary: Grain free baked chicken nuggets. Seasoned chicken blended smooth, shaped, dipped in egg, and coated in a banana chip and Parmesan crumb, served with yoghurt, guacamole, and hot sauce.
+category: Mains
 creator: Lochie
 creatorHandle: lochinhq
 platform: Instagram

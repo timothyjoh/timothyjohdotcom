@@ -1,6 +1,7 @@
 ---
 title: 2-Ingredient Cottage Cheese Breadsticks
 summary: Cottage cheese and mozzarella mixed smooth, shaped into sticks, and baked until golden. Taken from a 10 second video that gives the oven setting but no amounts, so treat it as unverified.
+category: Appetizers & Snacks
 creator: Cottage Kitchen
 creatorHandle: cottage_kitchen1
 platform: Instagram

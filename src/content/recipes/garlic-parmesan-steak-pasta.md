@@ -1,6 +1,7 @@
 ---
 title: Garlic Parmesan Steak Pasta
 summary: Seared NY strip or ribeye sliced over mafaldine in a creamy garlic, tomato, paprika, and Parmesan sauce. Ingredients and amounts are from the caption. The steps are pieced together from the video, since the written directions are not in the caption.
+category: Mains
 creator: Christopher Smith
 creatorHandle: meatlicious
 platform: Instagram

@@ -1,6 +1,7 @@
 ---
 title: Gammy's Famous Million Dollar Spaghetti
 summary: A baked spaghetti casserole from the creator's grandmother. Spaghetti layered with a sour cream, cream cheese, and scallion mixture, topped with meat sauce and plenty of Parmesan, then baked under foil.
+category: Mains
 creator: Kiki
 creatorHandle: kikstarsomers
 platform: Instagram

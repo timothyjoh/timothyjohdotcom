@@ -1,6 +1,7 @@
 ---
 title: Ancestral Pancakes
 summary: Flourless pancakes made from whole milk powder and eggs, fried low and slow in butter. Light, fluffy, and a little chewy.
+category: Breakfast
 creator: Lochie
 creatorHandle: lochinhq
 platform: Instagram

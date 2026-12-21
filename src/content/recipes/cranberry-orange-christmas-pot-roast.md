@@ -1,6 +1,7 @@
 ---
 title: Cranberry Orange Christmas Pot Roast
 summary: Chuck roast braised in red wine, cranberry, and orange until it falls apart, then shredded and baked under cheesy brown butter mashed potatoes. Finished with a glossy pan of cranberries and orange slices.
+category: Mains
 creator: Kayla Montee
 creatorHandle: kaylamontee
 platform: Instagram

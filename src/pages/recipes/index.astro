@@ -1,11 +1,17 @@
 ---
 import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
+import { RECIPE_CATEGORIES, categoryAnchor } from '@/lib/recipe-categories'
 import '@/styles/recipes.css'
 
-const recipes = (await getCollection('recipes')).sort(
-	(a, b) => b.data.added.getTime() - a.data.added.getTime() || a.data.title.localeCompare(b.data.title)
-)
+const recipes = (await getCollection('recipes')).sort((a, b) => a.data.title.localeCompare(b.data.title))
+
+// One section per category, in the fixed order, skipping any that are empty.
+const sections = RECIPE_CATEGORIES.map((category) => ({
+	category,
+	anchor: categoryAnchor(category),
+	recipes: recipes.filter((recipe) => recipe.data.category === category),
+})).filter((section) => section.recipes.length > 0)
 ---
 
 <Layout
@@ -25,18 +31,29 @@ const recipes = (await getCollection('recipes')).sort(
 			</p>
 		</header>
 
-		<section class="recipe-list" aria-label="All recipes">
-			<div class="card-grid">
-				{recipes.map((recipe) => (
-					<a class="card link-card recipe-card" href={`/recipes/${recipe.id}/`}>
-						<small>
-							{recipe.data.platform} · {[recipe.data.creator, ...recipe.data.alsoFrom.map((source) => source.creator)].join(' + ')}
-						</small>
-						<span>{recipe.data.title}</span>
-						<p>{recipe.data.summary}</p>
-					</a>
-				))}
-			</div>
-		</section>
+		<nav class="recipe-categories" aria-label="Recipe categories">
+			{sections.map((section) => (
+				<a href={`#${section.anchor}`}>
+					{section.category} <span>{section.recipes.length}</span>
+				</a>
+			))}
+		</nav>
+
+		{sections.map((section) => (
+			<section class="recipe-list" id={section.anchor} aria-labelledby={`${section.anchor}-heading`}>
+				<h2 id={`${section.anchor}-heading`}>{section.category}</h2>
+				<div class="card-grid">
+					{section.recipes.map((recipe) => (
+						<a class="card link-card recipe-card" href={`/recipes/${recipe.id}/`}>
+							<small>
+								{recipe.data.platform} · {[recipe.data.creator, ...recipe.data.alsoFrom.map((source) => source.creator)].join(' + ')}
+							</small>
+							<span>{recipe.data.title}</span>
+							<p>{recipe.data.summary}</p>
+						</a>
+					))}
+				</div>
+			</section>
+		))}
 	</main>
 </Layout>

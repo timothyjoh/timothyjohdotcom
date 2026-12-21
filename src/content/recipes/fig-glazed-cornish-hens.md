@@ -1,6 +1,7 @@
 ---
 title: Fig Glazed Cornish Hens with Barley Stuffing
 summary: Whole Cornish hens stuffed with pearl barley, apple, dried figs, and sage, roasted over aromatics, then brushed in stages with a fig, balsamic, and rosemary glaze. Served with a pan sauce made from the roasting juices.
+category: Mains
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

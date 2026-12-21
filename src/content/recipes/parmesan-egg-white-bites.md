@@ -1,6 +1,7 @@
 ---
 title: Parmesan Egg White Bites
 summary: Two ingredient high protein snack. Freshly grated Parmigiano Reggiano and egg whites rolled into balls, air fried until golden, and served with marinara. Taken from the video narration, which gives the method but no amounts.
+category: Appetizers & Snacks
 creator: Kirby Ip
 creatorHandle: eatingwithkirby
 platform: Instagram

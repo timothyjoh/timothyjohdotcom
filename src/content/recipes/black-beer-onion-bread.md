@@ -1,6 +1,7 @@
 ---
 title: Black Beer Onion Bread with Black Garlic Butter
 summary: A no yeast stout bread with sautéed onions worked into the dough and scattered on top, baked in a cast iron skillet and served warm with whipped black garlic butter.
+category: Breads
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

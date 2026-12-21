@@ -1,6 +1,7 @@
 ---
 title: Spiced Pear, Endive, and Arugula Salad
 summary: Arugula and Belgian endive tossed in a blended pear, ginger, and allspice vinaigrette, with sliced pear, shaved sharp cheese, and candied spiced pumpkin seeds.
+category: Sides
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

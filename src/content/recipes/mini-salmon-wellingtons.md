@@ -1,6 +1,7 @@
 ---
 title: Mini Salmon Wellingtons
 summary: Small salmon portions topped with a creamy spinach, cream cheese, and Parmesan filling, wrapped in puff pastry, scored, and baked. A make ahead dish for hosting. Taken from the video, which gives the method but no amounts or oven setting.
+category: Appetizers & Snacks
 creator: Ronica Rupan
 creatorHandle: mymanabites
 platform: Instagram

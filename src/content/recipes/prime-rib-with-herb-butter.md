@@ -1,6 +1,7 @@
 ---
 title: Prime Rib with Herb Butter
 summary: A bone-in prime rib roasted low at 250°F under a herb and garlic butter, blasted at 500°F for a crust, then rested for a full hour. Taken from the video narration, which gives the method but no amounts.
+category: Mains
 creator: Amber Cottrell
 creatorHandle: ambersmealprep
 platform: Instagram

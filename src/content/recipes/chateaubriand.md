@@ -1,6 +1,7 @@
 ---
 title: Chateaubriand
 summary: A whole center cut beef tenderloin roasted low and slow, seared in beef tallow with herbs and garlic, then sliced into medallions over a red wine and bone broth reduction. Gluten free and dairy free.
+category: Mains
 creator: Caitlin Jesson
 creatorHandle: caitlinjesson
 platform: Instagram

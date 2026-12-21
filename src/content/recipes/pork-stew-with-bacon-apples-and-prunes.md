@@ -1,6 +1,7 @@
 ---
 title: Pork Stew with Bacon, Apples, and Prunes
 summary: Chunks of pork shoulder browned and simmered in hard cider, broth, and two mustards, finished with crisp bacon, prunes, and sliced apples. Made to go over mashed potatoes or turnips.
+category: Soups & Stews
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

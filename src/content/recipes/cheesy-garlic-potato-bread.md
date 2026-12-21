@@ -1,6 +1,7 @@
 ---
 title: Cheesy Garlic Potato Bread
 summary: Soft yeasted dough wrapped around mashed Yukon Gold potato and mozzarella, flattened into discs, pan fried until golden, and brushed with garlic parsley butter while still hot.
+category: Breads
 creator: Zach
 creatorHandle: zachchoi
 platform: Instagram

@@ -1,6 +1,7 @@
 ---
 title: Puff Pastry Salmon Wreath
 summary: Puff pastry spread with cream cheese, layered with salmon and dill, rolled up, split, twisted, and joined into a wreath, then baked until golden. A holiday table centerpiece.
+category: Appetizers & Snacks
 creator: Foodblog Warszawa
 creatorHandle: foodblog_oksana_
 platform: Instagram

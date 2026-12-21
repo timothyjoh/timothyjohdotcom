@@ -1,6 +1,7 @@
 ---
 title: Blueberry Vanilla Chia Jam
 summary: A no sugar blueberry jam thickened with chia seeds. Cook the berries down, mash, stir in lemon, vanilla, and chia, and let it set. Taken from the video narration.
+category: Breakfast
 creator: Anna Rakoczy
 creatorHandle: homemademethod
 platform: Instagram

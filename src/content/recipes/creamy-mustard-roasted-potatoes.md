@@ -1,6 +1,7 @@
 ---
 title: Creamy Mustard Roasted Potatoes
 summary: Baby potatoes roasted until browned, then layered in a bowl with a cream sauce built on shallot, broth, Dijon, and grainy mustard, with fresh dill between the layers.
+category: Sides
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

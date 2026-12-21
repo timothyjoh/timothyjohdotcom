@@ -1,6 +1,7 @@
 ---
 title: No Roux Mac and Cheese
 summary: A rich stovetop cheese sauce made without a roux. Mozzarella, sharp cheddar, Parmesan, and cream cheese melt straight into heavy cream, get tossed with undercooked elbows, then go under the broiler with more cheddar and paprika.
+category: Sides
 creator: Alicia Aucoin
 creatorHandle: aliicciaa
 platform: Instagram

@@ -1,6 +1,7 @@
 ---
 title: Cardamom Pear Bread Pudding with Orange Cardamom Caramel
 summary: Dried cubes of French bread layered with brandied pears and baked in a cardamom custard, served warm with a dark caramel sauce flavored with orange and steeped cardamom pods.
+category: Desserts
 creator: Rhubarb & Lavender
 creatorHandle: rhubarbandlavender
 platform: Instagram

@@ -1,6 +1,7 @@
 ---
 title: Chicken Bacon Caesar Bakes
 summary: A giant stuffed chicken bake in the style of the Costco food court one. Crispy chicken thighs, bacon, Caesar dressing, and layers of smoked provolone and mozzarella wrapped in store-bought pizza dough.
+category: Mains
 creator: Brooke Brown
 creatorHandle: _cookwithbrooke_
 platform: Instagram

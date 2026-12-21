@@ -1,6 +1,7 @@
 ---
 title: No-Fail Prime Rib with Horseradish Sauce
 summary: Prime rib studded with garlic slivers and covered in a rosemary, thyme, and garlic butter, started hot at 450°F and finished at 325°F, with a creamy horseradish sauce. Taken from the video narration, which gives temperatures and timing but few amounts.
+category: Mains
 creator: Melissa Kauper
 creatorHandle: melissajorealrecipes
 platform: Instagram

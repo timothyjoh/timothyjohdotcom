@@ -1,6 +1,7 @@
 ---
 title: Biscuits and Gravy Pot Pie
 summary: Sausage gravy made in an ovenproof skillet, topped with shingled layers of canned biscuit dough, egg wash, and everything bagel seasoning, then baked until golden. A one skillet breakfast.
+category: Breakfast
 creator: Allrecipes
 creatorHandle: allrecipes
 platform: Instagram

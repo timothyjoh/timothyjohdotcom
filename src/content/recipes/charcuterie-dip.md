@@ -1,6 +1,7 @@
 ---
 title: Charcuterie Dip
 summary: Everything from a charcuterie board, chopped small and stirred into one bowl. Soft Boursin on the bottom, then salami, diced cheese, and green olives, finished with a dark balsamic drizzle and scooped onto baguette slices.
+category: Appetizers & Snacks
 creator: Paula Mazet
 creatorHandle: mommasinpajamas
 platform: Instagram

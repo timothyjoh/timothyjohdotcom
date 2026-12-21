@@ -1,6 +1,7 @@
 ---
 title: Big Mac Wonton Tacos
 summary: Seasoned lean ground beef seared onto wonton wrappers until crispy, topped with melted cheese and a light burger sauce. A high protein way to scratch the burger itch without the bun.
+category: Mains
 creator: Chris Lee
 creatorHandle: kyungsoofit
 platform: Instagram
