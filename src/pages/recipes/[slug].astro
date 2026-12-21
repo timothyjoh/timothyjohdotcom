@@ -1,0 +1,144 @@
+---
+import { getCollection, render } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import '@/styles/recipes.css'
+
+export const prerender = true
+
+export async function getStaticPaths() {
+	const recipes = await getCollection('recipes')
+	return recipes.map((recipe) => ({ params: { slug: recipe.id }, props: { recipe } }))
+}
+
+const { recipe } = Astro.props
+const { data } = recipe
+const { Content } = await render(recipe)
+const hasNotes = Boolean(recipe.body?.trim())
+
+// The main source first, then any extra videos the page combines.
+const sources = [
+	{ creator: data.creator, creatorHandle: data.creatorHandle, platform: data.platform, sourceUrl: data.sourceUrl },
+	...data.alsoFrom,
+].map((source) => ({
+	...source,
+	profileUrl: source.creatorHandle
+		? source.platform === 'TikTok'
+			? `https://www.tiktok.com/@${source.creatorHandle}`
+			: `https://www.instagram.com/${source.creatorHandle}/`
+		: undefined,
+}))
+const combined = sources.length > 1
+const platforms = [...new Set(sources.map((source) => source.platform))].join(' / ')
+
+// Loose strings collect into an unheaded group; headed sub-lists stay as written.
+const ingredientGroups: { heading?: string; items: string[] }[] = []
+for (const entry of data.ingredients) {
+	if (typeof entry !== 'string') {
+		ingredientGroups.push(entry)
+		continue
+	}
+	const last = ingredientGroups.at(-1)
+	if (last && !last.heading) last.items.push(entry)
+	else ingredientGroups.push({ items: [entry] })
+}
+---
+
+<Layout
+	title={`${data.title} — Recipes — Tim Johnson`}
+	description={data.summary}
+	canonicalPath={`/recipes/${recipe.id}/`}
+	noindex
+>
+	<main class="site-shell recipes-page">
+		<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/recipes/">← All recipes</a></nav>
+
+		<header class="recipe-header">
+			<p class="kicker">
+				{platforms}
+				{sources.map((source, index) => (
+					<>
+						{index === 0 ? ' · ' : ' + '}
+						{source.profileUrl ? <a href={source.profileUrl}>@{source.creatorHandle}</a> : source.creator}
+					</>
+				))}
+			</p>
+			<h1>{data.title}</h1>
+			<p class="recipe-summary">{data.summary}</p>
+			{data.facts.length > 0 && (
+				<ul class="cred-strip recipe-facts" aria-label="Quick facts">
+					{data.facts.map((fact) => (
+						<li><span>{fact.label}</span>{fact.value}</li>
+					))}
+				</ul>
+			)}
+			<div class="hero-actions">
+				{sources.map((source, index) => (
+					<a class:list={['button', { primary: index === 0 }]} href={source.sourceUrl} rel="noopener">
+						{combined ? `Watch ${source.creator} on ${source.platform}` : `Watch the original on ${source.platform}`}
+					</a>
+				))}
+			</div>
+		</header>
+
+		{data.caution && (
+			<aside class="recipe-caution" aria-labelledby="caution-title">
+				<h2 id="caution-title">Read before you cook</h2>
+				<p>{data.caution}</p>
+			</aside>
+		)}
+
+		<div class="recipe-body">
+			<section aria-labelledby="ingredients-title">
+				<h2 id="ingredients-title">Ingredients</h2>
+				{ingredientGroups.map((group) => (
+					<>
+						{group.heading && <h3 class="ingredient-heading">{group.heading}</h3>}
+						<ul class="ingredients">
+							{group.items.map((item) => (
+								<li><label><input type="checkbox" /><span>{item}</span></label></li>
+							))}
+						</ul>
+					</>
+				))}
+			</section>
+
+			<section aria-labelledby="steps-title">
+				<h2 id="steps-title">Steps</h2>
+				<ol class="recipe-steps">
+					{data.steps.map((step) => (
+						<li><span>{step}</span></li>
+					))}
+				</ol>
+			</section>
+		</div>
+
+		{hasNotes && (
+			<section class="recipe-notes" aria-labelledby="notes-title">
+				<h2 id="notes-title">Notes</h2>
+				<Content />
+			</section>
+		)}
+
+		<footer class="recipe-credit">
+			{combined ? (
+				<p>
+					Combined from videos by{' '}
+					{sources.map((source, index) => (
+						<>
+							{index > 0 && (index === sources.length - 1 ? ' and ' : ', ')}
+							<a href={source.sourceUrl} rel="noopener">
+								{source.creator}{source.creatorHandle && ` (@${source.creatorHandle})`}
+							</a>
+						</>
+					))}
+					. Written down here so I can cook from it. Go watch and follow the creators.
+				</p>
+			) : (
+				<p>
+					Recipe by {data.creator}{data.creatorHandle && ` (@${data.creatorHandle})`}. Written down here from
+					<a href={data.sourceUrl} rel="noopener">the original {data.platform} video</a> so I can cook from it. Go watch and follow the creator.
+				</p>
+			)}
+		</footer>
+	</main>
+</Layout>

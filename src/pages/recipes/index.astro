@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import '@/styles/recipes.css'
+
+const recipes = (await getCollection('recipes')).sort(
+	(a, b) => b.data.added.getTime() - a.data.added.getTime() || a.data.title.localeCompare(b.data.title)
+)
+---
+
+<Layout
+	title="Recipes — Tim Johnson"
+	description="Recipes saved from TikTok and Instagram, written down with a link back to the original video."
+	canonicalPath="/recipes/"
+	noindex
+>
+	<main class="site-shell recipes-page">
+		<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">← Home</a></nav>
+
+		<header class="recipe-header">
+			<p class="kicker">Saved from the feed</p>
+			<h1>Recipes</h1>
+			<p class="recipe-summary">
+				Recipes I found on TikTok and Instagram, written down so I can cook from them. Each one links back to the creator's original video.
+			</p>
+		</header>
+
+		<section class="recipe-list" aria-label="All recipes">
+			<div class="card-grid">
+				{recipes.map((recipe) => (
+					<a class="card link-card recipe-card" href={`/recipes/${recipe.id}/`}>
+						<small>
+							{recipe.data.platform} · {[recipe.data.creator, ...recipe.data.alsoFrom.map((source) => source.creator)].join(' + ')}
+						</small>
+						<span>{recipe.data.title}</span>
+						<p>{recipe.data.summary}</p>
+					</a>
+				))}
+			</div>
+		</section>
+	</main>
+</Layout>

@@ -1,0 +1,209 @@
+/* Recipe pages. Scoped under .recipes-page so the big profile headings stay untouched. */
+
+.site-shell.recipes-page {
+	width: min(980px, calc(100% - 2rem));
+}
+
+.recipes-page h1 {
+	max-width: 18ch;
+	font-size: clamp(2.4rem, 7vw, 4.2rem);
+	line-height: 1.02;
+	margin-bottom: 1rem;
+}
+
+.recipes-page h2 {
+	max-width: none;
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	line-height: 1.1;
+	margin-bottom: 1rem;
+}
+
+.recipes-page .recipe-header {
+	padding: 2.5rem 0 2rem;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.recipes-page .recipe-summary {
+	max-width: 62ch;
+	font-size: 1.15rem;
+	color: #d7deea;
+	margin-bottom: 0;
+}
+
+.recipes-page .recipe-facts {
+	margin-top: 1.5rem;
+}
+
+.recipes-page .recipe-facts li span {
+	color: var(--color-muted);
+	margin-right: 0.4rem;
+}
+
+.recipes-page .recipe-caution {
+	margin-top: 2rem;
+	padding: 1.25rem 1.4rem;
+	border: 1px solid rgba(255, 211, 110, 0.55);
+	border-radius: 1rem;
+	background: rgba(255, 211, 110, 0.08);
+}
+
+.recipes-page .recipe-caution h2 {
+	color: var(--color-warm);
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	margin-bottom: 0.5rem;
+}
+
+.recipes-page .recipe-caution p {
+	margin: 0;
+	max-width: 75ch;
+	color: #f1e9d6;
+	line-height: 1.65;
+}
+
+.recipes-page .recipe-body {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(1.5rem, 5vw, 3.5rem);
+	padding: 2.5rem 0;
+	border-bottom: 1px solid var(--color-border);
+	align-items: start;
+}
+
+.recipes-page .ingredients {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.recipes-page .ingredient-heading {
+	color: var(--color-warm);
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	margin: 1.75rem 0 0.25rem;
+}
+
+.recipes-page .ingredients li {
+	border-bottom: 1px solid var(--color-border);
+}
+
+.recipes-page .ingredients li:last-child {
+	border-bottom: 0;
+}
+
+.recipes-page .ingredients label {
+	display: grid;
+	grid-template-columns: 1.4rem 1fr;
+	gap: 0.75rem;
+	align-items: start;
+	padding: 0.7rem 0;
+	line-height: 1.45;
+	color: #dfe7f3;
+	cursor: pointer;
+}
+
+.recipes-page .ingredients input {
+	width: 1.25rem;
+	height: 1.25rem;
+	margin: 0.1rem 0 0;
+	accent-color: var(--color-link);
+}
+
+.recipes-page .ingredients label:has(input:checked) {
+	color: var(--color-muted);
+	text-decoration: line-through;
+}
+
+.recipes-page .recipe-steps {
+	counter-reset: step;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+
+.recipes-page .recipe-steps li {
+	counter-increment: step;
+	display: grid;
+	grid-template-columns: 2.2rem 1fr;
+	gap: 0.75rem;
+	padding: 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: 1rem;
+	background: linear-gradient(180deg, var(--color-panel-strong), var(--color-panel));
+	color: #dfe7f3;
+	line-height: 1.6;
+}
+
+.recipes-page .recipe-steps li::before {
+	content: counter(step, decimal-leading-zero);
+	color: var(--color-link);
+	font-family: 'Comfortaa Variable', system-ui, sans-serif;
+	font-weight: 800;
+}
+
+.recipes-page .recipe-notes {
+	padding: 2.5rem 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.recipes-page .recipe-notes ul {
+	list-style: disc;
+	margin: 0;
+	padding-left: 1.2rem;
+	color: var(--color-muted);
+	line-height: 1.7;
+	max-width: 70ch;
+}
+
+.recipes-page .recipe-notes li + li {
+	margin-top: 0.5rem;
+}
+
+.recipes-page .recipe-credit {
+	padding: 2rem 0 0;
+}
+
+.recipes-page .recipe-credit p {
+	margin: 0;
+	max-width: 70ch;
+	font-size: 0.9rem;
+}
+
+.recipes-page .recipe-list {
+	padding: 2.5rem 0;
+}
+
+.recipes-page .recipe-card small {
+	display: block;
+	color: var(--color-link);
+	font-family: 'Comfortaa Variable', system-ui, sans-serif;
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.recipes-page .recipe-card span {
+	margin: 0.75rem 0 0.5rem;
+}
+
+.recipes-page .recipe-card p {
+	margin: 0;
+	font-size: 0.92rem;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+@media (max-width: 860px) {
+	.recipes-page .recipe-body {
+		grid-template-columns: 1fr;
+	}
+}
