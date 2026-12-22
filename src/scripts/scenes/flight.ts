@@ -1,5 +1,5 @@
-// "Flight", the end of the page: the biplane takes off from an airstrip in the hills, turns back over the clouds,
-// flies one big loop and settles beside the closing words.
+// "Flight", the end of the page: the biplane takes off from an airstrip in the hills, climbs
+// through the clouds, flies one big loop and settles beside the closing words.
 //
 // There is one path. It is worked out as points in space, and the plane's place, heading and size, the dashes it
 // leaves behind and the paper planes that follow all read from those points, so they cannot disagree.
@@ -19,6 +19,8 @@ const FAR = -11.8
 const HILLS_Z = -12
 /** How far the camera rises: enough that the clouds the ending rests on start out of sight above it. */
 const CLIMB = 12.5
+/** How far the plane's nose is up when it comes to rest, in radians. */
+const REST = 0.1
 
 const art = (name: string) => `/home/scenes/flight/${name}.webp`
 
@@ -147,7 +149,7 @@ const scene: SceneDef = {
 		cloud('cloudE', 1.9 * small, -9, [0.9, 0.1], 0.38, 0.3)
 		cloud('cloudB', 2.6 * small, -4, [-0.62, 0], 0.4, 0.3, true)
 		cloud('cloudD', 1.5 * small, 1.8, [0.5, 0.1], 0.41, 0.3)
-		cloud('cloudA', 1.8 * small, -7.6, [0.24, 0.7], 0.54, 0.35)
+		cloud('cloudA', mobile ? 1.6 : 1.8, mobile ? -12.5 : -7.6, mobile ? [0.4, 0.74] : [0.24, 0.7], 0.54, 0.35)
 		// The bank the ending rests on.
 		cloud('cloudE', 3.2 * small, -13, [0.38, -0.3], 1, 0.2)
 		cloud('cloudC', 3 * small, -12.6, [-0.3, -0.34], 1, 0.2, true)
@@ -253,7 +255,7 @@ const scene: SceneDef = {
 			flown: new Float32Array(SAMPLES + 1)
 		}
 		/** Moments in the flight, as shares of it. */
-		const mark = { rollA: 0, rollB: 0, top: 0, bottom: 0, up: 0 }
+		const mark = { up: 0, top: 0, bottom: 0 }
 
 		/** The sample number (with a fraction) where a rising list reaches a value. */
 		const find = (list: Float32Array, value: number) => {
@@ -286,61 +288,54 @@ const scene: SceneDef = {
 			const narrow = hw < hh
 			const unit = narrow ? clamp(hw / 2.6, 0.56, 1) : clamp(hw / 5.05, 0.78, 1.12)
 			const knots: Knot[] = []
-			const names: Partial<Record<keyof typeof mark, number>> = {}
-			const go = (x: number, y: number, size: number, name?: keyof typeof mark) => {
-				if (name) names[name] = knots.length
-				knots.push([x, y, size * unit])
-			}
-			/** Points round a circle, from one angle to another, sizes changing evenly. */
-			const turn = (cx: number, cy: number, r: number, from: number, to: number, s0: number, s1: number, named: Record<number, keyof typeof mark> = {}) => {
-				const n = Math.round(Math.abs(to - from) / (Math.PI / 4))
-				for (let i = 0; i <= n; i++) {
-					const a = lerp(from, to, i / n)
-					go(cx + Math.cos(a) * r, cy + Math.sin(a) * r, lerp(s0, s1, i / n), named[i])
-				}
-			}
+			const go = (x: number, y: number, size: number) => knots.push([x, y, size * unit])
 			const start = narrow ? 1.05 : 0.72
 			const lift = start * unit * PLANE_H * 0.46
 			const [ax, ay] = strip(425, 200)
 			const [bx, by] = strip(655, 188)
 			go(ax, ay + lift, start)
 			go(lerp(ax, bx, 0.5), lerp(ay, by, 0.5) + lift, start)
-			go(bx, by + lift + 0.015, start, 'up')
+			go(bx, by + lift + 0.015, start)
 
-			// Out to the right, up and over, and back to the left.
-			const r1 = Math.min(hh * 0.27, hw * 0.34)
-			const c1: Point = [hw * (narrow ? 0.42 : 0.6), hh * 0.12]
-			turn(c1[0], c1[1], r1, -Math.PI / 2, Math.PI / 2, 0.95, 1.2)
-			const y1 = c1[1] + r1
-			go(hw * (narrow ? 0.04 : 0.28), y1 + hh * (narrow ? 0.03 : 0.05), 1.32, 'rollA')
-			if (!narrow) go(hw * -0.2, y1 + hh * 0.03, 1.5)
+			// One loop, joined on its right side by the climb out of the clouds: over the top, down the left and round underneath.
+			// A narrow window has no room to climb out, so there the loop comes down to the resting height.
+			const grown = narrow ? 3.1 : 2.5
+			const loop = narrow ? { x: hw * -0.24, y: hh * 0.56, w: hw * 0.6, h: hh * 0.25 } : { x: hw * -0.17, y: hh * 0.35, w: hw * 0.38, h: hh * 0.43 }
+			for (let i = 0; i <= 12; i++) {
+				const a = (i / 12) * Math.PI * 1.5
+				go(loop.x + Math.cos(a) * loop.w, loop.y + Math.sin(a) * loop.h, lerp(1.3, grown, i / 12))
+			}
 
-			// Round the left side and down.
-			const r2 = Math.min(hh * 0.36, hw * 0.5)
-			turn(hw * (narrow ? -0.42 : -0.56), hh * 0.08, r2, Math.PI / 2, Math.PI * 1.5, 1.75, 2.35, { 2: 'rollB' })
-
-			// The big loop.
-			const r3 = Math.min(hh * 0.56, hw * 0.7)
-			const c3: Point = [hw * (narrow ? 0.06 : 0.02), hh * 0.2]
-			turn(c3[0], c3[1], r3, -Math.PI / 2, Math.PI * 1.5, 2.45, 2.75, { 4: 'top', 8: 'bottom' })
-
-			// Out, up and to rest.
-			go(hw * (narrow ? 0.4 : 0.36), c3[1] - r3 * 0.76, 3.1)
-			go(hw * (narrow ? 0.38 : 0.56), hh * 0.04, narrow ? 3.3 : 3.5)
-			go(hw * (narrow ? 0.02 : 0.52), hh * (narrow ? 0.37 : 0.36), narrow ? 3.7 : 3.8)
+			// Then one long, shallow curve that is already level when it reaches the resting place.
+			const [fx, fy] = [loop.x, loop.y - loop.h]
+			const [tx, ty] = narrow ? [hw * 0.04, hh * 0.325] : [hw * 0.52, hh * 0.26]
+			const reach = (tx - fx) * 0.5
+			for (let i = 1; i <= 8; i++) {
+				const t = i / 8
+				const k = 1 - t
+				const mix = (a: number, b: number, c: number, d: number) => k * k * k * a + 3 * k * k * t * b + 3 * k * t * t * c + t * t * t * d
+				go(mix(fx, fx + reach, tx - reach, tx), mix(fy, fy, ty - reach * Math.tan(REST), ty), lerp(grown, narrow ? 3.7 : 3.8, t))
+			}
 
 			const small = knots[0][2]
 			const large = knots[knots.length - 1][2]
 			const curve = new CatmullRomCurve3(knots.map(([x, y, s]) => new Vector3(x, y, s)), false, 'centripetal')
-			const at = new Vector3()
-			const seen: Knot[] = []
+			curve.arcLengthDivisions = SAMPLES
+			let seen = curve.getSpacedPoints(SAMPLES).map(({ x, y, z }): Knot => [x, y, Math.max(small * 0.8, z)])
+			// Even out the joins, so the plane never turns suddenly. The ends stay put.
+			for (let pass = 0; pass < 3; pass++) {
+				seen = seen.map((_, i) => {
+					const r = Math.min(26, i, SAMPLES - i)
+					const sum = [0, 0, 0]
+					for (let n = i - r; n <= i + r; n++) for (let c = 0; c < 3; c++) sum[c] += seen[n][c]
+					return sum.map((v) => v / (2 * r + 1)) as Knot
+				})
+			}
 			for (let i = 0; i <= SAMPLES; i++) {
-				curve.getPoint(i / SAMPLES, at)
-				seen.push([at.x, at.y, Math.max(small * 0.8, at.z)])
 				const d = i ? Math.hypot(seen[i][0] - seen[i - 1][0], seen[i][1] - seen[i - 1][1]) : 0
 				path.flown[i] = i ? path.flown[i - 1] + d / seen[i][2] : 0
 				// Closer means faster, but not by as much as it should, or the start would crawl.
-				path.done[i] = i ? path.done[i - 1] + d / seen[i][2] ** 0.55 : 0
+				path.done[i] = i ? path.done[i - 1] + d / seen[i][2] ** (narrow ? 0.3 : 0.55) : 0
 			}
 			const whole = path.done[SAMPLES]
 			let step = 0
@@ -354,9 +349,14 @@ const scene: SceneDef = {
 				path.z[i] = z
 				path.size[i] = (size * (10 - z)) / 10
 			}
-			for (const [name, n] of Object.entries(names) as [keyof typeof mark, number][]) {
-				mark[name] = read(path.done, (n / (knots.length - 1)) * SAMPLES)
-			}
+			// Up is the end of the strip; top and bottom are where the loop turns over.
+			mark.up = path.done[seen.findIndex(([x]) => x >= bx)]
+			let top = 0
+			for (let i = 0; i <= SAMPLES; i++) if (seen[i][1] > seen[top][1]) top = i
+			let bottom = top
+			while (bottom < SAMPLES && seen[bottom + 1][1] < seen[bottom][1]) bottom++
+			mark.top = path.done[top]
+			mark.bottom = path.done[bottom]
 			lay()
 		}
 
@@ -405,12 +405,10 @@ const scene: SceneDef = {
 				heading: Math.atan2(b[1] - a[1], b[0] - a[0])
 			}
 		}
-		/** Which way up: 1, then -1 after the first roll, then 1 again. */
-		const roll = (done: number) => Math.cos(Math.PI * (smoothstep(done, mark.rollA - 0.02, mark.rollA + 0.03) + smoothstep(done, mark.rollB - 0.025, mark.rollB + 0.025)))
 		/** A point in the craft as a point in space. */
-		const outOf = (at: Point, craft: { x: number; y: number; size: number; heading: number }, flip = 1): Point => {
+		const outOf = (at: Point, craft: { x: number; y: number; size: number; heading: number }): Point => {
 			const [c, s] = [Math.cos(craft.heading) * craft.size, Math.sin(craft.heading) * craft.size]
-			return [craft.x + at[0] * c - at[1] * flip * s, craft.y + at[0] * s + at[1] * flip * c]
+			return [craft.x + at[0] * c - at[1] * s, craft.y + at[0] * s + at[1] * c]
 		}
 
 		const pose = (time: number) => {
@@ -454,16 +452,16 @@ const scene: SceneDef = {
 			const now = where(i)
 			const air = smoothstep(done, mark.up, mark.up + 0.08)
 			const rest = smoothstep(done, 0.95, 1)
-			const flip = roll(done)
-			const caught = bump(done, mark.bottom, mark.bottom + 0.05)
-			// It comes out of the last climb level and hangs there.
-			const level = Math.atan2(Math.sin(0.1 - now.heading), Math.cos(0.1 - now.heading))
-			now.heading += level * smoothstep(done, 0.9, 1) + Math.sin(time * 1.3) * (0.008 * air + 0.018 * rest)
+			// The catch is over before the plane stops, however soon after the loop that is.
+			const catching = Math.min(0.05, (1 - mark.bottom) * 0.8)
+			const caught = bump(done, mark.bottom, mark.bottom + catching)
+			// Never quite still, least of all at rest.
+			now.heading += Math.sin(time * 1.3) * (0.008 * air + 0.018 * rest)
 			now.y += now.size * (Math.sin(time * 1.9) * 0.012 * air + Math.sin(time * 34) * 0.003 * (1 - air) - caught * 0.035)
 			now.x += now.size * Math.sin(time * 0.8) * 0.02 * rest
 			craft.position.set(now.x, now.y, now.z)
 			craft.rotation.z = now.heading
-			craft.scale.set(now.size, now.size * flip, 1)
+			craft.scale.set(now.size, now.size, 1)
 			blades.forEach((b, n) => {
 				b.scale.y = Math.cos(time * 27 + n * 1.57)
 			})
@@ -498,12 +496,12 @@ const scene: SceneDef = {
 				robot.rotation.z = Math.PI + smoothstep(fall, 0.06, 0.96) * Math.PI * 3 + wave * 0.05
 				robot.scale.setScalar(now.size)
 			} else {
-				const seat = outOf([SEAT[0], SEAT[1] + (wave * 0.004 - caught * 0.03) * (1 - rest * 0.3)], now, flip)
+				const seat = outOf([SEAT[0], SEAT[1] + (wave * 0.004 - caught * 0.03) * (1 - rest * 0.3)], now)
 				robot.position.set(seat[0], seat[1], now.z + 0.002)
-				robot.rotation.z = now.heading + wave * 0.035 * flip
-				robot.scale.set(now.size, now.size * flip, 1)
+				robot.rotation.z = now.heading + wave * 0.035
+				robot.scale.setScalar(now.size)
 			}
-			const pop = clamp((done - mark.bottom) / 0.045, 0, 1)
+			const pop = clamp((done - mark.bottom) / catching, 0, 1)
 			catchStars.forEach((s, n) => {
 				const a = 0.25 + (n / 6) * (Math.PI - 0.5)
 				const [cx, cy] = outOf([SEAT[0] + Math.cos(a) * (0.1 + pop * 0.16), SEAT[1] + 0.04 + Math.sin(a) * (0.1 + pop * 0.16)], now)
@@ -539,7 +537,7 @@ const scene: SceneDef = {
 				f.g.visible = flown > f.lag + 0.2
 				f.g.position.set(at.x, at.y + at.size * Math.sin(time * 2.4 + f.seed) * 0.018, at.z - 0.02)
 				f.g.rotation.z = at.heading + Math.sin(time * 1.7 + f.seed) * 0.09
-				f.g.scale.set(at.size, at.size * roll(read(path.done, n)), 1)
+				f.g.scale.setScalar(at.size)
 			}
 		}
 
