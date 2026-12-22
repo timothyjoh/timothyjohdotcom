@@ -68,7 +68,10 @@ const websiteSchema = {
 					<p class="home-tag">Hi, I’m Tim.</p>
 					<h1 id="hero-title">I build software<br /><span>with a little help from my&nbsp;agents.</span></h1>
 					<p>
-						By day I’m Director of Engineering at <a href="https://www.richardson.com/">Richardson</a>, where I’m teaching AI agents to write and test code. On the side I make party games and write about what I’m learning. If your team is working out where AI fits, I’m happy to compare notes.
+						By day I’m Director of Engineering at <a href="https://www.richardson.com/">Richardson</a>, where I’m teaching AI agents to write and test code. I’m easygoing about most things and ruthless about four: AI memory, accuracy, probability and verification.
+					</p>
+					<p>
+						On the side I make party games and write about what I’m learning. If your team is working out where AI fits, I’m happy to compare notes.
 					</p>
 					<a class="home-button" href="https://www.linkedin.com/in/timothywjohnson/">Say hi on LinkedIn <span aria-hidden="true">↗</span></a>
 				</div>
@@ -94,7 +97,7 @@ const websiteSchema = {
 					<p class="home-tag">How I got here</p>
 					<h2 id="desk-title">It started with Flash.</h2>
 					<p>
-						Well, HTML and CSS too. I’ve spent 27 years building for the web, 22 in e-learning. For most of that time I built software that teaches people. Lately I’ve been teaching the software.
+						Well, HTML and CSS too. I’ve spent 27 years building for the web, 22 in e-learning. Early on I worked on Rosetta Stone’s language-training software and other natural language systems, and got hooked on voice interfaces long before LLMs made talking to a computer feel normal. For most of that time I built software that teaches people. Lately I’ve been teaching the software.
 					</p>
 					<p>
 						The funny part is how familiar it feels. An agent that keeps making the same mistake needs what any learner needs, which is clearer instructions and somebody checking in.
@@ -125,9 +128,9 @@ const websiteSchema = {
 					<article class="home-scene" data-delay=".24">
 						<img src="/home/stop.webp" width="840" height="560" loading="lazy" decoding="async" alt="Cartoon: a tiny robot waves a red flag over a loose bolt while Tim leans in to look." />
 						<div class="home-belt" aria-hidden="true"><span></span></div>
-						<h3>Who gets to say stop?</h3>
+						<h3>How can agents <span class="home-nowrap">self-verify?</span></h3>
 						<p>
-							Everybody, I hope. The best thing an agent can say is “I’m not sure, can somebody look at this?” When I review an AI system, I go looking for the spots where it should have asked and kept going.
+							This is the one I’m researching now. I’m exploring architectures that steer agents away from the typical programming fix and toward systems with probability and auditing built into the core. I want an agent that can tell you how sure it is and show its work.
 						</p>
 					</article>
 				</div>
@@ -140,6 +143,18 @@ const websiteSchema = {
 					<p>
 						The software factory I’m building at Richardson. Agents triage, plan, build, review and test work from tickets. People set direction, review plans, and approve and merge every change.
 					</p>
+					<p>Plenty of teams are building one of these. Here are three things I care about that don’t come up much.</p>
+					<ul class="home-points">
+						<li>
+							<b>Deterministic where it counts.</b> The agents get the judgment calls. Everything around them is ordinary code that does the same thing every time.
+						</li>
+						<li>
+							<b>Reflection loops.</b> An agent looks back at what it did, and at what got sent back, before it moves on.
+						</li>
+						<li>
+							<b>A system that improves itself.</b> When a person corrects something, the fix goes into the factory as a better instruction or a new check, so the same mistake gets harder to make twice.
+						</li>
+					</ul>
 					<p class="home-rule">The rule: agents do the work, any agent can stop the line, and a human approves before anything ships.</p>
 				</div>
 				<img
@@ -155,9 +170,10 @@ const websiteSchema = {
 			<section class="home-pair home-scene" aria-labelledby="review-title">
 				<img src="/home/approve.webp" width="1100" height="733" loading="lazy" decoding="async" alt="Cartoon: a robot holds a red plane overhead while Tim writes on a clipboard." />
 				<div>
-					<p class="home-tag">Human review</p>
+					<p class="home-tag">Provability</p>
 					<h2 id="review-title">It works! Can we ship&nbsp;it?</h2>
-					<p>That one’s for a person to answer. I can help your team see what the agents changed, which tests ran and what nobody has looked at yet, so whoever says yes can say it comfortably.</p>
+					<p>Only if it can prove it. I want software that can show its work and do the same thing twice, so everything it does is logged as an event and every state change happens out in the open.</p>
+					<p>That gives you full traceability. You can audit the data, or rewind to a point in time and pinpoint exactly where a problem started.</p>
 					<p>
 						<b>Things people ask me about</b> · whether an AI system can be trusted with real work, how to get agents working together, why the AI keeps quoting the wrong document, and what to build or buy.
 					</p>
