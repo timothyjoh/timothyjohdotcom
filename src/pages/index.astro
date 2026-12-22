@@ -57,7 +57,7 @@ const snip = (seed: number) => {
 	}
 	return { back: `0,0 ${back.join(' ')} 3960,0`, front: `0,0 ${front.join(' ')} 3960,0` }
 }
-const edges = [11, 29, 47, 83].map(snip)
+const edges = [11, 29, 47, 83, 101, 131].map(snip)
 
 // The see-through dark paper behind the words of a scene: sheets with cut edges on three sides, each a
 // little smaller than the one under it. The fourth side runs off the edge of the window.
@@ -284,17 +284,24 @@ const sheets = (seed: number) => {
 				</div>
 			</section>
 
-			<section class="home-end" aria-labelledby="end-title">
-				<div class="home-sky home-scene">
-					<svg aria-hidden="true" viewBox="0 0 1100 275" fill="none">
-						<path d="M-90 227 Q125 94 278 164 C498 302 520 14 362 103 S520 300 851 98" stroke="#087373" stroke-width="4" stroke-dasharray="12 13" />
-						<path fill="#ffdda6" d="M70 82h203q-20-32-64-26Q152-19 119 55Q88 55 70 82M556 81h132q-16-16-34-14Q608 3 585 65Z" />
-					</svg>
-					<img src="/home/flight.webp" width="760" height="507" loading="lazy" decoding="async" alt="Cartoon: Tim and a little robot fly off together in the red biplane." />
+			<section class="scene home-end" data-scene="flight" aria-labelledby="end-title">
+				<div class="scene-stage">
+					<img class="scene-still" src="/home/scenes/flight/still.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Cartoon: Tim loops the loop in a red biplane at sunrise, his scarf flying, with a little robot cheering in the front seat." />
 				</div>
-				<h2 id="end-title">Want to compare notes?</h2>
-				<p>If AI is on your team’s to-do list and you’re not sure where to start, send me a note. Tell me what’s eating your week and I’ll happily think it through with you.</p>
-				<a class="home-button is-sea" href="https://www.linkedin.com/in/timothywjohnson/">Say hi on LinkedIn <span aria-hidden="true">↗</span></a>
+				<div class="scene-copy">
+					<div class="end-cloud" aria-hidden="true"><i></i><i></i><i></i></div>
+					<h2 id="end-title">Want to compare notes?</h2>
+					<p>If AI is on your team’s to-do list and you’re not sure where to start, send me a note. Tell me what’s eating your week and I’ll happily think it through with you.</p>
+					<a class="home-button is-sea" href="https://www.linkedin.com/in/timothywjohnson/">Say hi on LinkedIn <span aria-hidden="true">↗</span></a>
+				</div>
+				<svg class="scene-edge" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+					<polygon class="is-back" points={edges[4].back} />
+					<polygon class="is-front" points={edges[4].front} />
+				</svg>
+				<svg class="scene-edge is-bottom" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+					<polygon class="is-back" points={edges[5].back} />
+					<polygon class="is-front" points={edges[5].front} />
+				</svg>
 			</section>
 		</main>
 
@@ -331,7 +338,7 @@ const sheets = (seed: number) => {
 					const y = tops[i]
 					// The three stations arrive one after another on wide screens only.
 					const delay = innerWidth > 760 ? Number(el.dataset.delay || 0) : 0
-					const t = clamp((1 - y / h - delay) / (el.classList.contains('home-sky') ? 0.55 : 0.45))
+					const t = clamp((1 - y / h - delay) / 0.45)
 					const p = t * t * (3 - 2 * t)
 					el.style.setProperty('--belt', clamp((1 - y / h) / 0.69))
 					el.style.setProperty('--p', p)

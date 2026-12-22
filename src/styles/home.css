@@ -370,38 +370,6 @@ body.home-body ::selection {
 	text-decoration: underline;
 }
 
-/* Takeoff and the closing invitation */
-.home section.home-end {
-	text-align: center;
-	border-top: 1px dashed var(--ink);
-	padding-top: 28px;
-}
-
-.home-end p {
-	max-width: 610px;
-	margin: 0 auto 20px;
-}
-
-.home-sky {
-	position: relative;
-	aspect-ratio: 4;
-	overflow: hidden;
-}
-
-.home-sky img {
-	position: absolute;
-	top: 4%;
-	right: 4%;
-	width: 32%;
-}
-
-.home-sky svg {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-}
-
 @media (prefers-reduced-motion: no-preference) {
 	.home-scene > img {
 		transform: translate(calc(var(--q) * var(--x, -12%)), calc(var(--q) * 5%)) rotate(calc(var(--q) * -8deg))
@@ -421,17 +389,6 @@ body.home-body ::selection {
 
 	.home-stations article:last-child img {
 		transform: scale(calc(1 - var(--q) * 0.35)) rotate(calc(var(--q) * 10deg));
-	}
-
-	.home-sky img {
-		opacity: 1;
-		transform: translate(calc(var(--q) * -198%), calc(var(--q) * 19%)) rotate(calc(var(--q) * -8deg))
-			scale(calc(1 - var(--q) * 0.44));
-	}
-
-	.home-sky svg {
-		transform: translateX(calc(var(--q) * 12%));
-		opacity: calc(0.4 + var(--p) * 0.6);
 	}
 }
 
@@ -481,22 +438,5 @@ body.home-body ::selection {
 
 	.home-intro p {
 		font-size: 20px;
-	}
-
-	.home-sky {
-		aspect-ratio: 2;
-	}
-
-	.home-sky img {
-		top: 10%;
-		right: 3%;
-		width: 56%;
-	}
-}
-
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-	.home-sky img {
-		opacity: 1;
-		transform: translateX(calc(var(--q) * -84%)) scale(calc(1 - var(--q) * 0.4));
 	}
 }

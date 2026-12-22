@@ -4,7 +4,8 @@ import type { SceneDef } from './engine'
 
 const scenes: Record<string, () => Promise<{ default: SceneDef }>> = {
 	flash: () => import('./flash'),
-	magrathea: () => import('./magrathea')
+	magrathea: () => import('./magrathea'),
+	flight: () => import('./flight')
 }
 
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')

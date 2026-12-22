@@ -128,6 +128,9 @@ export interface SceneDef {
 	/** The box at z = 0 holding the main art: centre x and width. The engine keeps it centred beside
 	 *  the copy on desktop and in the middle of the stage on mobile. */
 	focus?: { x: number; w: number }
+	/** For the last section on the page, whose copy arrives over a stage that stays full height at every width.
+	 *  The story runs until the bottom of the section reaches the bottom of the window. */
+	closing?: boolean
 	build(ctx: SceneCtx): SceneRig
 }
 
@@ -484,13 +487,23 @@ function run(
 			renderer.initTexture(texture)
 		}
 
+		// The last section's story ends where the page stops, or sooner if its copy is so tall that it would hide the ending.
+		const closingEnd = () => {
+			const bottom = section.getBoundingClientRect().bottom - innerHeight
+			const covered = copy ? copy.getBoundingClientRect().top - innerHeight * 0.45 : bottom
+			return scrollY + Math.min(bottom, covered)
+		}
 		const trigger = ScrollTrigger.create({
 			trigger: section,
 			animation: timeline,
 			scrub: 0.5,
 			start: 'top 75%',
 			// On mobile the copy panel slides up over the art, so finish while the art can still be seen.
-			...(mobile && copy ? { endTrigger: copy, end: 'top 15%' } : { end: 'bottom 60%' })
+			...(def.closing
+				? { end: closingEnd }
+				: mobile && copy
+					? { endTrigger: copy, end: 'top 15%' }
+					: { end: 'bottom 60%' })
 		})
 		undo.push(() => trigger.kill())
 		trigger.refresh()
@@ -515,7 +528,7 @@ function run(
 			holder.position.x = MathUtils.damp(holder.position.x, pointer.x * 0.12, 3, dt)
 			holder.position.y = MathUtils.damp(holder.position.y, pointer.y * 0.07, 3, dt)
 			// As the mobile copy panel rises over the stage, lift the picture so the art stays in the part still showing.
-			if (mobile && copy && camera.view) {
+			if (mobile && copy && camera.view && !def.closing) {
 				const covered = stage.getBoundingClientRect().bottom - copy.getBoundingClientRect().top
 				camera.view.offsetY = aimY + MathUtils.clamp(covered, 0, stage.clientHeight) * 0.55
 				camera.updateProjectionMatrix()
