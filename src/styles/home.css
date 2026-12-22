@@ -296,6 +296,16 @@ body.home-body ::selection {
 }
 
 /* Games */
+.home-games {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+}
+
+.home-games p {
+	margin-bottom: 0;
+}
+
 .home-games figure {
 	position: relative;
 	margin: 0 0 14px;
@@ -454,6 +464,11 @@ body.home-body ::selection {
 	}
 
 	.home-trip {
+		gap: 42px;
+	}
+
+	.home-games {
+		grid-template-columns: 1fr;
 		gap: 42px;
 	}
 
