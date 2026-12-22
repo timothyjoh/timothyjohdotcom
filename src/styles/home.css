@@ -318,10 +318,72 @@ body.home-body ::selection {
 	margin: 0 0 14px;
 }
 
-.home-games img {
+.home-games video {
+	display: block;
+	width: 100%;
+	height: auto;
 	aspect-ratio: 16 / 9;
+	object-fit: cover;
 	border-radius: 10px;
-	mix-blend-mode: normal;
+	background: var(--ink);
+}
+
+/* Sound toggle: a round ink chip on the clip's top-right corner. */
+.home-sound {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 40px;
+	background: var(--ink);
+	color: #fff;
+	cursor: pointer;
+	opacity: 0.88;
+}
+
+.home-sound[hidden] {
+	display: none;
+}
+
+.home-sound:hover,
+.home-sound[aria-pressed='true'] {
+	background: var(--brick);
+	opacity: 1;
+}
+
+/* White ring with an ink edge, so focus shows on dark and light video frames. */
+.home-sound:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 7px var(--ink);
+}
+
+.home-sound svg {
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.home-sound .home-sound-body {
+	fill: currentColor;
+}
+
+.home-sound .home-sound-on,
+.home-sound[aria-pressed='true'] .home-sound-off {
+	display: none;
+}
+
+.home-sound[aria-pressed='true'] .home-sound-on {
+	display: inline;
 }
 
 .home-games figcaption {

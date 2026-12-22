@@ -251,7 +251,10 @@ const sheets = (seed: number) => {
 				<div class="home-games">
 					<article>
 						<figure>
-							<img src="/home/buzzkill.webp" width="800" height="450" loading="lazy" decoding="async" alt="Buzzkill game art" />
+							<video src="/home/buzzkill.mp4" poster="/home/buzzkill.webp" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Buzzkill game art" data-clip></video>
+							<button type="button" class="home-sound" aria-pressed="false" aria-label="Sound for the Buzzkill clip" hidden>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path class="home-sound-body" d="M4 9h4l5-4v14l-5-4H4z" /><path class="home-sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /><path class="home-sound-off" d="m16.5 9.5 5 5m0-5-5 5" /></svg>
+							</button>
 						</figure>
 						<h3>Buzzkill</h3>
 						<small>2–4 players · In development</small>
@@ -259,7 +262,10 @@ const sheets = (seed: number) => {
 					</article>
 					<article>
 						<figure>
-							<img src="/home/ichi.webp" width="800" height="450" loading="lazy" decoding="async" alt="Ichi game art" />
+							<video src="/home/ichi.mp4" poster="/home/ichi.webp" width="800" height="450" muted loop playsinline controls preload="none" aria-label="Ichi game art" data-clip></video>
+							<button type="button" class="home-sound" aria-pressed="false" aria-label="Sound for the Ichi clip" hidden>
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path class="home-sound-body" d="M4 9h4l5-4v14l-5-4H4z" /><path class="home-sound-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /><path class="home-sound-off" d="m16.5 9.5 5 5m0-5-5 5" /></svg>
+							</button>
 						</figure>
 						<h3>Ichi</h3>
 						<small>2–4 players · Early alpha</small>
@@ -320,6 +326,56 @@ const sheets = (seed: number) => {
 
 	<script>
 		import '../scripts/scenes/index'
+	</script>
+
+	<script is:inline>
+		// Game clips. The HTML alone gives a poster with native controls (no JS).
+		// With JS: drop the controls, play each muted clip only while it is on screen
+		// (so nothing big downloads before the visitor scrolls there), and show a sound
+		// button. With reduced motion: no autoplay; the native controls stay so the
+		// visitor can start a clip. One clip has sound at a time.
+		;(() => {
+			const clips = [...document.querySelectorAll('video[data-clip]')]
+			if (!clips.length) return
+			const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+			const buttonOf = (v) => v.parentElement.querySelector('.home-sound')
+
+			clips.forEach((v) => {
+				const btn = buttonOf(v)
+				btn.hidden = false
+				btn.addEventListener('click', () => {
+					if (v.muted) {
+						v.muted = false
+						v.play().catch(() => {})
+					} else {
+						v.muted = true
+					}
+				})
+				// Covers the button and the native controls alike.
+				v.addEventListener('volumechange', () => {
+					const on = !v.muted && v.volume > 0
+					btn.setAttribute('aria-pressed', String(on))
+					if (on) for (const other of clips) if (other !== v) other.muted = true
+				})
+			})
+
+			if (still) return
+			clips.forEach((v) => v.removeAttribute('controls'))
+			if (!('IntersectionObserver' in window)) {
+				clips.forEach((v) => v.play().catch(() => {}))
+				return
+			}
+			const io = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (e.isIntersecting) e.target.play().catch(() => {})
+						else e.target.pause()
+					}
+				},
+				{ threshold: 0.25 },
+			)
+			clips.forEach((v) => io.observe(v))
+		})()
 	</script>
 
 	<script is:inline>
