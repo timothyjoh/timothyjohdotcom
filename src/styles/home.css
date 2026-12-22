@@ -140,10 +140,17 @@ body.home-body ::selection {
 	border-bottom: 1px dashed var(--ink);
 }
 
+.home-top .home-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
 .home-top .home-name::before {
-	content: '✳';
-	color: #df480c;
-	margin-right: 10px;
+	content: '';
+	width: 45px;
+	aspect-ratio: 159 / 134;
+	background: url('/home/robot.svg') center / contain no-repeat;
 }
 
 .home-foot {

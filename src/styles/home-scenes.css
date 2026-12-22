@@ -1,0 +1,237 @@
+/* Two full-width illustrated sections. The picture (.scene-stage) stays put while the copy scrolls
+   past it. Without .is-tall, which the scripts add, a section is a normal-height still picture. */
+
+.home .scene {
+	--ink: #fff3dc;
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	padding: 0;
+	color: var(--ink);
+	min-height: clamp(560px, 56vw, 900px);
+	/* Room above and below the words. */
+	--copy-top: 110px;
+	--copy-bottom: 110px;
+}
+
+.home .scene[data-scene='flash'] {
+	--sea: #ffc45c;
+	--scene-bg: #2b0f09;
+	--scene-paper: #1b0307;
+	--scene-trim: #e8642a;
+	--scene-still: 18% 50%;
+	--scene-length: 200;
+}
+
+.home .scene[data-scene='magrathea'] {
+	--sea: #8fe3d5;
+	--scene-bg: #06282e;
+	--scene-paper: #041d23;
+	--scene-trim: #2f8f8c;
+	--scene-still: 82% 50%;
+	--scene-length: 230;
+}
+
+/* Full bleed from inside the content column, like .home-band. */
+.home .scene-stage,
+.home .scene-edge {
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+.home .scene-stage {
+	grid-area: 1 / 1;
+	position: relative;
+	overflow: hidden;
+	background: var(--scene-paper);
+}
+
+.home .scene .scene-still,
+.home .scene-canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.home .scene .scene-still {
+	object-fit: cover;
+	object-position: var(--scene-still);
+	mix-blend-mode: normal;
+}
+
+.home .scene-canvas {
+	animation: scene-in 0.35s both;
+}
+
+.home .scene-stage:not(.is-live) .scene-canvas {
+	visibility: hidden;
+}
+
+/* The still shows how the scene ends, so a section about to come alive waits on the plain dark stage
+   instead. Still described to screen readers, so hidden by opacity only. */
+.home .scene.is-tall .scene-stage:not(.is-lost) .scene-still {
+	opacity: 0;
+}
+
+@keyframes scene-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.home .scene-copy {
+	grid-area: 1 / 1;
+	position: relative;
+	z-index: 0;
+	align-self: center;
+	width: 47.5%;
+	padding: var(--copy-top) 0 var(--copy-bottom);
+}
+
+/* Dark paper that travels with the words and keeps them readable whatever the art behind does.
+   It runs from just beside them to the edge of the window; the copy is 47.5% of the column. */
+.home .scene-paper {
+	--gutter: calc(105.263% - 50vw);
+	position: absolute;
+	inset: calc(var(--copy-top) - 78px) var(--gutter) calc(var(--copy-bottom) - 78px) -62px;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.home .scene[data-scene='magrathea'] .scene-paper {
+	transform: scaleX(-1);
+	inset-inline: var(--gutter) -62px;
+}
+
+.home .scene-paper i {
+	position: absolute;
+	inset: 0;
+	background: var(--scene-paper);
+	opacity: 0.36;
+}
+
+.home .scene[data-scene='flash'] .scene-copy {
+	justify-self: end;
+}
+
+.home .scene .scene-copy > :last-child {
+	margin-bottom: 0;
+}
+
+.home .scene .home-rule {
+	border-left-color: var(--scene-trim);
+}
+
+/* Torn-paper edges in the color of the sections above and below. */
+.home .scene-edge {
+	position: absolute;
+	left: 0;
+	top: -1px;
+	z-index: 2;
+	display: block;
+	height: clamp(24px, 3.4vw, 48px);
+	pointer-events: none;
+}
+
+.home .scene-edge.is-bottom {
+	top: auto;
+	bottom: -1px;
+	transform: scaleY(-1);
+}
+
+.home .scene-edge.is-panel {
+	display: none;
+}
+
+.home .scene-edge .is-back {
+	fill: var(--scene-trim);
+}
+
+.home .scene-edge .is-front {
+	fill: var(--paper);
+}
+
+/* Live: room to scroll, with the stage pinned to the viewport. */
+.home .scene.is-tall {
+	min-height: calc(var(--scene-length) * 1vh);
+	min-height: calc(var(--scene-length) * 1svh);
+}
+
+.home .scene.is-tall .scene-stage {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+}
+
+/* Low in the section, so the scene has the screen to itself first and little empty scroll after. */
+.home .scene.is-tall {
+	--copy-top: 40vh;
+	--copy-bottom: 14vh;
+}
+
+@media (max-width: 900px) {
+	.home .scene,
+	.home .scene.is-tall {
+		display: block;
+		min-height: 0;
+	}
+
+	.home .scene .scene-stage {
+		height: 62vh;
+		height: 62svh;
+		min-height: 280px;
+	}
+
+	/* Keeps all of Tim in the narrow crop of the still. */
+	.home .scene[data-scene='flash'] {
+		--scene-still: 3% 50%;
+	}
+
+	.home .scene[data-scene='magrathea'] {
+		--scene-still: 100% 50%;
+	}
+
+	/* Outranks the full-height rule for .is-tall above. */
+	.home .scene[data-scene='magrathea'] .scene-stage,
+	.home .scene[data-scene='flash'] .scene-stage {
+		height: 62vh;
+		height: 62svh;
+	}
+
+	.home .scene-paper {
+		display: none;
+	}
+
+	/* A solid panel that slides up over the picture. */
+	.home .scene .scene-copy,
+	.home .scene.is-tall .scene-copy {
+		width: auto;
+		padding: 30px 0 90px;
+		z-index: 1;
+	}
+
+	.home .scene-copy::before {
+		content: '';
+		position: absolute;
+		inset: 0 calc(50% - 50vw);
+		z-index: -1;
+		background: var(--scene-bg);
+	}
+
+	.home .scene-edge.is-panel {
+		display: block;
+		top: auto;
+		bottom: calc(100% - 2px);
+		/* Tucked under the panel, which hides the soft first row that would show as a thin line. */
+		z-index: -2;
+		transform: scaleY(-1);
+	}
+
+	.home .scene-edge.is-panel .is-front {
+		fill: var(--scene-bg);
+	}
+}

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro'
 import '@fontsource-variable/aleo'
 import '@fontsource-variable/figtree'
 import '@/styles/home.css'
+import '@/styles/home-scenes.css'
 
 const personSchema = {
 	'@context': 'https://schema.org',
@@ -42,6 +43,34 @@ const websiteSchema = {
 	url: 'https://www.timothyjoh.com/',
 	description: 'Tim Johnson, Director of Engineering at Richardson, builds AI agents for software teams and customer products, with auditing and verification built in.'
 };
+
+// Hand-cut paper edges: straight snips of uneven length and depth, with a strip of colored paper
+// showing underneath. The same seed always gives the same edge.
+const snip = (seed: number) => {
+	const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+	const back = []
+	const front = []
+	for (let x = 0, up = false; x < 3960; x += 40 + random() * 90, up = !up) {
+		const y = up ? 22 + random() * 9 : 35 + random() * 12
+		back.push(`${Math.round(x)},${y.toFixed(1)}`)
+		front.push(`${Math.round(x + random() * 8)},${(y - 9 - random() * 8).toFixed(1)}`)
+	}
+	return { back: `0,0 ${back.join(' ')} 3960,0`, front: `0,0 ${front.join(' ')} 3960,0` }
+}
+const edges = [11, 29, 47, 83].map(snip)
+
+// The see-through dark paper behind the words of a scene: sheets with cut edges on three sides, each a
+// little smaller than the one under it. The fourth side runs off the edge of the window.
+const sheets = (seed: number) => {
+	const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+	return [0, 1, 2].map((step) => {
+		const edge = (n: number) => Math.round(step * 17 + (n % 2 ? 2 : 11) + random() * 7)
+		const top = [100, 86, 71, 60, 44, 31, 17].map((x, n) => `${x - random() * 5 * (n && 1)}% ${edge(n)}px`)
+		const side = [3, 14, 27, 38, 52, 61, 75, 86, 97].map((y, n) => `${edge(n)}px ${y + random() * 4 - 2}%`)
+		const bottom = [14, 29, 41, 57, 69, 84, 100].map((x, n) => `${x - random() * 5 * (x < 100 ? 1 : 0)}% calc(100% - ${edge(n)}px)`)
+		return `clip-path: polygon(${[...top, ...side, ...bottom].join(', ')})`
+	})
+}
 ---
 
 <Layout
@@ -84,16 +113,24 @@ const websiteSchema = {
 				/>
 			</section>
 
-			<section class="home-pair home-band home-scene" aria-labelledby="desk-title">
-				<img
-					src="/home/desk.webp"
-					width="1100"
-					height="734"
-					loading="lazy"
-					decoding="async"
-					alt="Cartoon: Tim at his keyboard with six monitors, a different little robot at work on each one."
-				/>
-				<div>
+			<section class="scene" data-scene="flash" aria-labelledby="desk-title">
+				<div class="scene-stage">
+					<img
+						class="scene-still"
+						src="/home/scenes/flash/still.webp"
+						width="1600"
+						height="1000"
+						loading="lazy"
+						decoding="async"
+						alt="Cartoon: Tim typing at a desk with three monitors while little robots climb out of the screens and leap around his workshop."
+					/>
+				</div>
+				<div class="scene-copy">
+					<div class="scene-paper" aria-hidden="true">{sheets(1201).map((style) => <i style={style} />)}</div>
+					<svg class="scene-edge is-panel" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+						<polygon class="is-back" points={edges[1].back} />
+						<polygon class="is-front" points={edges[1].front} />
+					</svg>
 					<p class="home-tag">How I got here</p>
 					<h2 id="desk-title">It started with Flash.</h2>
 					<p>
@@ -103,6 +140,14 @@ const websiteSchema = {
 						Back then the building blocks for this, like speech, language and a bit of understanding, were very hard to come by. Now they’re available to everyone who builds software, and we get to picture a very different future for how people and computers work together.
 					</p>
 				</div>
+				<svg class="scene-edge" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+					<polygon class="is-back" points={edges[0].back} />
+					<polygon class="is-front" points={edges[0].front} />
+				</svg>
+				<svg class="scene-edge is-bottom" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+					<polygon class="is-back" points={edges[1].back} />
+					<polygon class="is-front" points={edges[1].front} />
+				</svg>
 			</section>
 
 			<section aria-labelledby="questions-title">
@@ -136,8 +181,24 @@ const websiteSchema = {
 				</div>
 			</section>
 
-			<section class="home-pair home-band home-scene" style="--x:12%" aria-labelledby="magrathea-title">
-				<div>
+			<section class="scene" data-scene="magrathea" aria-labelledby="magrathea-title">
+				<div class="scene-stage">
+					<img
+						class="scene-still"
+						src="/home/scenes/magrathea/still.webp"
+						width="1600"
+						height="1000"
+						loading="lazy"
+						decoding="async"
+						alt="Cartoon: a nod to Magrathea, the planet that builds planets to order. Tiny robots tend a conveyor of miniature worlds while Tim tightens a nut on the claw that is about to throw one into the sky."
+					/>
+				</div>
+				<div class="scene-copy">
+					<div class="scene-paper" aria-hidden="true">{sheets(4409).map((style) => <i style={style} />)}</div>
+					<svg class="scene-edge is-panel" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+						<polygon class="is-back" points={edges[3].back} />
+						<polygon class="is-front" points={edges[3].front} />
+					</svg>
 					<p class="home-tag">What I’m building now</p>
 					<h2 id="magrathea-title">Magrathea</h2>
 					<p>
@@ -157,14 +218,14 @@ const websiteSchema = {
 					</ul>
 					<p class="home-rule">The rule: agents do the work, code records the steps taken, and agents validate that the right sequence of steps occurred and prove to the humans that the problem is indeed solved.</p>
 				</div>
-				<img
-					src="/home/factory.webp"
-					width="1100"
-					height="733"
-					loading="lazy"
-					decoding="async"
-					alt="Cartoon: a nod to Magrathea, the planet that builds planets to order. Tiny robots tend a conveyor of miniature worlds while Tim gives a thumbs up."
-				/>
+				<svg class="scene-edge" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+					<polygon class="is-back" points={edges[2].back} />
+					<polygon class="is-front" points={edges[2].front} />
+				</svg>
+				<svg class="scene-edge is-bottom" aria-hidden="true" viewBox="0 0 3840 48" preserveAspectRatio="xMidYMin slice">
+					<polygon class="is-back" points={edges[3].back} />
+					<polygon class="is-front" points={edges[3].front} />
+				</svg>
 			</section>
 
 			<section class="home-pair home-scene" aria-labelledby="review-title">
@@ -185,7 +246,7 @@ const websiteSchema = {
 				<p class="home-tag">For fun · Whim Labs</p>
 				<h2 id="games-title">Games for the whole table</h2>
 				<p>
-					<a href="https://whimlabs.dev/">Whim Labs</a> is my little game studio. I make games for Board, the tabletop game console, that mix a bit of learning into a really fun night at the table.
+					<a href="https://whimlabs.dev/">Whim Labs</a> is my little studio name for the games and experiments I like to build. Back in 2015, I had whim.ai registered, but I abandoned it (sadly). I have always dreamt of the day when I could throw out ideas to a listening computer and it could not only jot down the ideas and keep my ideas organized... but times like now where building something is just an idea expressed to an AI. These are mostly few-shot and then a constant focus on UX and storytelling to make the games more compelling and flow.
 				</p>
 				<div class="home-games">
 					<article>
@@ -249,6 +310,10 @@ const websiteSchema = {
 			</nav>
 		</footer>
 	</div>
+
+	<script>
+		import '../scripts/scenes/index'
+	</script>
 
 	<script is:inline>
 		// Scroll-driven scenes. Each .home-scene gets --p (0 to 1 as it enters the viewport)
