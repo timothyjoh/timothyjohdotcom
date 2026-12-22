@@ -197,17 +197,17 @@ const scene: SceneDef = {
 		// ---- Tim, who comes up from behind the belt ----
 		const tim = group(0, 0, -1.2)
 		/** Scene units per pixel of the cut-out both pieces came from. */
-		const TIM_PX = 0.00369
-		const timBody = sprite('tim', { h: 1185 * TIM_PX, anchor: [0.0744, 0.0895], parent: tim })
-		const timShoulder: Point = [(548 - 507) * TIM_PX, (1079 - 625) * TIM_PX]
+		const TIM_PX = 0.0036
+		const timBody = sprite('tim', { h: 1392 * TIM_PX, anchor: [0.1064, 0.2184], parent: tim })
+		const timShoulder: Point = [(900 - 380) * TIM_PX, (1088 - 710) * TIM_PX]
 		/** From the shoulder to the middle of the wrench's jaws. */
-		const reachOut: Point = [(45 - 548) * TIM_PX, (625 - 421) * TIM_PX]
+		const reachOut: Point = [(62 - 900) * TIM_PX, (710 - 612) * TIM_PX]
 		const timArm = sprite('timArm', {
 			x: timShoulder[0],
 			y: timShoulder[1],
 			z: 0.02,
-			h: 433 * TIM_PX,
-			anchor: [0.9058, 0.3834],
+			h: 465 * TIM_PX,
+			anchor: [0.8823, 0.628],
 			parent: tim
 		})
 		// He only shows above the belt; this marks the part of the frame where he may be drawn.
@@ -334,7 +334,7 @@ const scene: SceneDef = {
 		for (const t of trails) t.mesh.renderOrder = 1
 		const burst = Array.from({ length: 7 }, (_, i) => shape(starPoints(0.13, 0.34), i % 2 ? '#ffe27a' : '#fff6d6'))
 		const newStar = shape(starPoints(1, 0.2), '#fff6d6')
-		const path: Point[] = [[0.7, 1.25], [0.25, 2.9], [2.0, 3.35], [2.76, 2.3]]
+		const path: Point[] = [[0.84, 1], [0.25, 2.9], [2.0, 3.35], [2.76, 2.3]]
 		const along = (t: number): Point => {
 			const k = 1 - t
 			const w = [k * k * k, 3 * k * k * t, 3 * k * t * t, t * t * t]
@@ -520,7 +520,7 @@ const scene: SceneDef = {
 			const rest = during(0.762, 0.85, 'sine.in')
 			const gripX = FINISH + 0.01
 			const gripY = BELT_Y + hero.foot + 0.012 + GRIP
-			const hold: Point = [1.06, 1.76]
+			const hold: Point = [1.2, 1.5]
 			const high = place.top + 3.4
 			const hover = p > 0.45 && p < 0.695 ? Math.sin(time * 1.1) * 0.025 : 0
 			const wrist: Point = [
@@ -566,7 +566,7 @@ const scene: SceneDef = {
 			// Tim: a peek, then up with a bounce, wrench on the nut, a few turns, and clear before the throw.
 			const peek = during(0.42, 0.46, 'back.out(1.6)')
 			const up = during(0.48, 0.565, 'back.out(1.5)')
-			const sink = lerp(lerp(4.4, 2.9, peek), 0, up)
+			const sink = lerp(lerp(4.9, 3.35, peek), 0, up)
 			const engaged = during(0.55, 0.59, 'power2.inOut') * (1 - during(0.665, 0.695, 'power2.inOut'))
 			// Each turn: a steady push, then a quick swing back for the next bite.
 			const crank = time * 0.62
@@ -575,7 +575,7 @@ const scene: SceneDef = {
 			const back = MathUtils.smoothstep(phase, 0.66, 0.95)
 			const pulled = during(0.745, 0.8, 'back.out(2)')
 			const timTilt = lerp(-0.05, 0, up) + Math.sin(time * 0.9) * 0.005 + engaged * (push - back) * 0.012
-			const armTurn = lerp(lerp(0.2, -0.1, pulled) + Math.sin(time * 1.4) * 0.02, lerp(-0.04, 0.05, push - back), engaged)
+			const armTurn = lerp(lerp(0.12, -0.07, pulled) + Math.sin(time * 1.4) * 0.02, lerp(-0.03, 0.035, push - back), engaged)
 			nuts.forEach(({ side, g, turning }) => {
 				g.position.set(NUT[0] * side - 0.005, NUT[1], 0.001)
 				turning.rotation.z = side > 0 ? ((Math.floor(crank) + push) * TAU) / 6 : 0.3
@@ -601,10 +601,14 @@ const scene: SceneDef = {
 				-1.2
 			)
 			tim.rotation.z = timTilt
-			tim.visible = sink < 4.3
+			tim.visible = sink < 4.8
 			timArm.rotation.z = armTurn
 			// Up from behind the belt with the rest of him, then in front of the claw.
 			timArm.mesh.renderOrder = p > 0.55 ? 1 : 0
+			// His elbow comes down as far as the painter's antenna, which stays in front.
+			painter.root.traverse((part) => {
+				part.renderOrder = p > 0.55 ? 2 : 0
+			})
 			chips.forEach((s, i) => {
 				const life = clamp((phase - 0.42 - i * 0.03) / 0.26, 0, 1)
 				const a = 1.9 + i * 1.25
