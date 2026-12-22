@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import '@fontsource-variable/aleo'
+import '@fontsource-variable/figtree'
+import '@/styles/home.css'
 
 const personSchema = {
 	'@context': 'https://schema.org',
@@ -37,180 +40,241 @@ const websiteSchema = {
 	'@type': 'WebSite',
 	name: 'Timothy Johnson',
 	url: 'https://www.timothyjoh.com/',
-	description: 'Public profile for Tim Johnson, an engineering leader building auditable, trustworthy agentic systems for real software teams.'
+	description: 'Tim Johnson, Director of Engineering at Richardson, builds AI agents that write and test software and helps teams decide what is ready to ship.'
 };
 ---
 
-<Layout>
+<Layout
+	bodyClass="home-body"
+	themeColor="#fff9ef"
+	title="Tim Johnson — Director of Engineering | AI Agents That Build Software"
+	description="Tim Johnson, Director of Engineering at Richardson, builds AI agents that write and test software and helps teams decide what’s ready to ship."
+>
 	<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 
-	<main class="site-shell">
-		<section class="hero section-grid" aria-labelledby="hero-title">
-			<div class="eyebrow">Tim Johnson · Director of Engineering · AI systems builder</div>
-			<h1 id="hero-title">I build auditable, trustworthy agentic systems.</h1>
-			<p class="hero-copy">
-				I work on agent memory, RAG, verification, reflection, and human-reviewable workflows — turning AI from impressive demos into systems teams can inspect, trust, and improve.
-			</p>
-			<div class="hero-actions" aria-label="Primary links">
-				<a class="button primary" href="https://github.com/timothyjoh/cycle">Explore cycle</a>
-				<a class="button" href="https://curiousagents.substack.com/">Read Curious Agents</a>
-				<a class="button" href="https://www.linkedin.com/in/timothywjohnson/">Connect on LinkedIn</a>
-			</div>
-			<ul class="cred-strip" aria-label="Credibility highlights">
-				<li>27 years on the web</li>
-				<li>22 years in learning platforms</li>
-				<li>Director of Engineering at <a href="https://www.richardson.com/">Richardson</a></li>
-				<li>TypeScript · Python · RAG · Agents</li>
-			</ul>
-		</section>
+	<div class="home">
+		<header class="home-top">
+			<span class="home-name">Tim Johnson</span>
+			<nav aria-label="Primary links">
+				<a href="https://github.com/timothyjoh">GitHub</a>
+				<a href="https://curiousagents.substack.com/">Curious Agents</a>
+			</nav>
+		</header>
 
-		<section class="section-grid" aria-labelledby="what-i-build">
-			<p class="kicker">What I build</p>
-			<h2 id="what-i-build">Agentic systems that leave receipts.</h2>
-			<div class="card-grid three">
-				<article class="card">
-					<h3>Trustworthy autonomy</h3>
-					<p>Agent workflows with explicit boundaries, evidence, verification, and human review instead of black-box optimism.</p>
-				</article>
-				<article class="card">
-					<h3>Memory + grounding</h3>
-					<p>Systems that preserve context, retrieve evidence, and keep long-running agents anchored to the work instead of vibes.</p>
-				</article>
-				<article class="card">
-					<h3>Enterprise AI pragmatism</h3>
-					<p>Production-minded AI for learning, coaching, and software teams where reliability, privacy, and human review matter.</p>
-				</article>
-			</div>
-		</section>
+		<main>
+			<section class="home-pair home-intro home-scene" aria-labelledby="hero-title">
+				<div>
+					<p class="home-tag">Hi, I’m Tim.</p>
+					<h1 id="hero-title">I build software<br /><span>with a little help from my&nbsp;agents.</span></h1>
+					<p>
+						By day I’m Director of Engineering at <a href="https://www.richardson.com/">Richardson</a>, where I’m teaching AI agents to write and test code. On the side I make party games and write about what I’m learning. If your team is working out where AI fits, I’m happy to compare notes.
+					</p>
+					<a class="home-button" href="https://www.linkedin.com/in/timothywjohnson/">Say hi on LinkedIn <span aria-hidden="true">↗</span></a>
+				</div>
+				<img
+					src="/home/makers.webp"
+					width="1100"
+					height="1100"
+					fetchpriority="high"
+					alt="Cartoon: Tim tunes up a little wind-up robot, shows it the plans and sends a crew of robots off to build a red biplane."
+				/>
+			</section>
 
-		<section class="section-grid two-column" aria-labelledby="who-this-is-for">
-			<div>
-				<p class="kicker">Who this is for</p>
-				<h2 id="who-this-is-for">Teams moving AI from prototype to production.</h2>
-			</div>
-			<div class="copy-stack">
+			<section class="home-pair home-band home-scene" aria-labelledby="desk-title">
+				<img
+					src="/home/desk.webp"
+					width="1100"
+					height="734"
+					loading="lazy"
+					decoding="async"
+					alt="Cartoon: Tim at his keyboard with six monitors, a different little robot at work on each one."
+				/>
+				<div>
+					<p class="home-tag">How I got here</p>
+					<h2 id="desk-title">It started with Flash.</h2>
+					<p>
+						Well, HTML and CSS too. I’ve spent 27 years building for the web, 22 in e-learning. For most of that time I built software that teaches people. Lately I’ve been teaching the software.
+					</p>
+					<p>
+						The funny part is how familiar it feels. An agent that keeps making the same mistake needs what any learner needs, which is clearer instructions and somebody checking in.
+					</p>
+				</div>
+			</section>
+
+			<section aria-labelledby="questions-title">
+				<p class="home-tag">Always on my mind</p>
+				<h2 id="questions-title">Three questions I can’t help asking</h2>
+				<div class="home-trip home-stations">
+					<article class="home-scene">
+						<img src="/home/teach.webp" width="840" height="560" loading="lazy" decoding="async" alt="Cartoon: Tim holds a winding key while a little robot practices riveting." />
+						<div class="home-belt" aria-hidden="true"><span></span></div>
+						<h3>Is this a job for AI?</h3>
+						<p>
+							Sometimes the answer is a spreadsheet, and that’s a fine answer. I like to start with whatever is slowing your team down. As a consulting CTO at Blackbird Studios, I helped clients sort out what to build and what to buy.
+						</p>
+					</article>
+					<article class="home-scene" data-delay=".12">
+						<img src="/home/line.webp" width="840" height="560" loading="lazy" decoding="async" alt="Cartoon: three robots read the plans, rivet a wing and check a wheel while Tim watches." />
+						<div class="home-belt" aria-hidden="true"><span></span></div>
+						<h3>Did it really work?</h3>
+						<p>
+							Agents are quick, and quick is easy to mistake for right. I like one agent to plan, another to write the code and a third to review it, so your team can see what changed at every step.
+						</p>
+					</article>
+					<article class="home-scene" data-delay=".24">
+						<img src="/home/stop.webp" width="840" height="560" loading="lazy" decoding="async" alt="Cartoon: a tiny robot waves a red flag over a loose bolt while Tim leans in to look." />
+						<div class="home-belt" aria-hidden="true"><span></span></div>
+						<h3>Who gets to say stop?</h3>
+						<p>
+							Everybody, I hope. The best thing an agent can say is “I’m not sure, can somebody look at this?” When I review an AI system, I go looking for the spots where it should have asked and kept going.
+						</p>
+					</article>
+				</div>
+			</section>
+
+			<section class="home-pair home-band home-scene" style="--x:12%" aria-labelledby="magrathea-title">
+				<div>
+					<p class="home-tag">What I’m building now</p>
+					<h2 id="magrathea-title">Magrathea</h2>
+					<p>
+						The software factory I’m building at Richardson. Agents triage, plan, build, review and test work from tickets. People set direction, review plans, and approve and merge every change.
+					</p>
+					<p class="home-rule">The rule: agents do the work, any agent can stop the line, and a human approves before anything ships.</p>
+				</div>
+				<img
+					src="/home/factory.webp"
+					width="1100"
+					height="733"
+					loading="lazy"
+					decoding="async"
+					alt="Cartoon: a nod to Magrathea, the planet that builds planets to order. Tiny robots tend a conveyor of miniature worlds while Tim gives a thumbs up."
+				/>
+			</section>
+
+			<section class="home-pair home-scene" aria-labelledby="review-title">
+				<img src="/home/approve.webp" width="1100" height="733" loading="lazy" decoding="async" alt="Cartoon: a robot holds a red plane overhead while Tim writes on a clipboard." />
+				<div>
+					<p class="home-tag">Human review</p>
+					<h2 id="review-title">It works! Can we ship&nbsp;it?</h2>
+					<p>That one’s for a person to answer. I can help your team see what the agents changed, which tests ran and what nobody has looked at yet, so whoever says yes can say it comfortably.</p>
+					<p>
+						<b>Things people ask me about</b> · whether an AI system can be trusted with real work, how to get agents working together, why the AI keeps quoting the wrong document, and what to build or buy.
+					</p>
+				</div>
+			</section>
+
+			<section class="home-band" aria-labelledby="games-title">
+				<p class="home-tag">For fun · Whim Labs</p>
+				<h2 id="games-title">Games for the whole table</h2>
 				<p>
-					I’m most useful to product, engineering, and enablement leaders whose AI pilots already show promise — but still need evidence, boundaries, evaluation, and human review before they can be trusted with serious work.
+					<a href="https://whimlabs.dev/">Whim Labs</a> is my little game studio. I make party and board games for Board, the tabletop game console.
 				</p>
-				<p>
-					The strongest fit is learning platforms, coaching systems, enterprise knowledge workflows, internal automation, and software delivery: places where autonomy has to earn trust from people, teams, and institutions.
+				<div class="home-trip home-games">
+					<article>
+						<figure>
+							<img src="/home/buzzkill.webp" width="800" height="450" loading="lazy" decoding="async" alt="Buzzkill game art" />
+						</figure>
+						<h3>Buzzkill</h3>
+						<small>2–4 players · In development</small>
+						<p>Pick a side of the table and race to buzz in first. Fair warning, the trivia host has a snarky streak.</p>
+					</article>
+					<article>
+						<figure>
+							<img src="/home/tabletop-tycoon.webp" width="800" height="450" loading="lazy" decoding="async" alt="Tabletop Tycoon game art" />
+						</figure>
+						<h3>Tabletop Tycoon</h3>
+						<small>2–6 players · Early alpha</small>
+						<p>Buy streets, collect rent and try not to gloat. Play with real pieces or digital tokens.</p>
+					</article>
+					<article>
+						<figure>
+							<img src="/home/ichi.webp" width="800" height="450" loading="lazy" decoding="async" alt="Ichi game art" />
+						</figure>
+						<h3>Ichi</h3>
+						<small>2–4 players · Early alpha</small>
+						<p>Match the color or number, and shout “Ichi!” on your last card. The bots call out every card in Japanese.</p>
+					</article>
+				</div>
+				<p class="home-old">
+					<b>Earlier experiments</b> · <a href="/projects/cycle/">cycle</a>, an early go at letting agents ship software (<a href="https://github.com/timothyjoh/cycle">GitHub</a>) · <a href="https://github.com/timothyjoh/cc-pipeline">cc-pipeline</a>
 				</p>
-			</div>
-		</section>
+			</section>
 
-		<section class="section-grid" aria-labelledby="where-i-help">
-			<p class="kicker">Where I help</p>
-			<h2 id="where-i-help">The operating loop between impressive and dependable.</h2>
-			<div class="card-grid">
-				<article class="card">
-					<h3>AI trust reviews</h3>
-					<p>Assess RAG and agent workflows for failure modes, source traceability, evaluation gaps, approval boundaries, and production readiness.</p>
-				</article>
-				<article class="card">
-					<h3>Agentic workflow architecture</h3>
-					<p>Design bounded workflows with durable state, explicit handoffs, human-reviewable artifacts, and clear escalation paths.</p>
-				</article>
-				<article class="card">
-					<h3>RAG + knowledge system rescue</h3>
-					<p>Diagnose retrieval quality, grounding, freshness, citation behavior, and the places where plausible answers quietly become risk.</p>
-				</article>
-				<article class="card">
-					<h3>AI/platform CTO judgment</h3>
-					<p>Help teams make build-vs-buy, architecture, vendor, delivery, and governance decisions without turning the roadmap into theater.</p>
-				</article>
-			</div>
-		</section>
+			<section class="home-pair" aria-labelledby="writing-title">
+				<div>
+					<p class="home-tag">My newsletter</p>
+					<h2 id="writing-title"><a href="https://curiousagents.substack.com/">Curious Agents</a></h2>
+					<p>Field notes on what my agents remembered, what they forgot and what I’d do differently next time.</p>
+				</div>
+				<div class="home-posts">
+					<a href="https://curiousagents.substack.com/p/the-agent-memory-problem-nobody-is">The Agent Memory Problem Nobody Is Solving</a>
+					<a href="https://curiousagents.substack.com/p/experiments-in-building-an-automatic">Experiments in Building an Automatic Software Factory</a>
+					<a href="https://curiousagents.substack.com/p/12-hours-vs-2-weeks-what-i-learned">12 Hours vs. 2 Weeks</a>
+				</div>
+			</section>
 
-		<section class="section-grid" aria-labelledby="track-record-title">
-			<p class="kicker">Track record</p>
-			<h2 id="track-record-title">Decades of building systems people have to rely on.</h2>
-			<div class="card-grid three">
-				<article class="card">
-					<h3>Enterprise AI + learning</h3>
-					<p>At Richardson, I lead product/platform engineering across content delivery, enterprise data integrations, AI training, RAG workflows, and agentic coaching tools.</p>
-				</article>
-				<article class="card">
-					<h3>Platform architecture</h3>
-					<p>I’ve built AWS data pipelines, partnered on enterprise data warehouses, migrated legacy platforms with tens of millions of records, and split monoliths into service architectures.</p>
-				</article>
-				<article class="card">
-					<h3>Consulting CTO judgment</h3>
-					<p>I’ve led client-facing teams through search performance, offline-capable PWAs, conversational UI, GraphQL, Rails, React, CI/CD, and build-vs-buy decisions.</p>
-				</article>
-			</div>
-		</section>
+			<section class="home-end" aria-labelledby="end-title">
+				<div class="home-sky home-scene">
+					<svg aria-hidden="true" viewBox="0 0 1100 275" fill="none">
+						<path d="M-90 227 Q125 94 278 164 C498 302 520 14 362 103 S520 300 851 98" stroke="#087373" stroke-width="4" stroke-dasharray="12 13" />
+						<path fill="#ffdda6" d="M70 82h203q-20-32-64-26Q152-19 119 55Q88 55 70 82M556 81h132q-16-16-34-14Q608 3 585 65Z" />
+					</svg>
+					<img src="/home/flight.webp" width="760" height="507" loading="lazy" decoding="async" alt="Cartoon: Tim and a little robot fly off together in the red biplane." />
+				</div>
+				<h2 id="end-title">Want to compare notes?</h2>
+				<p>If AI is on your team’s to-do list and you’re not sure where to start, send me a note. Tell me what’s eating your week and I’ll happily think it through with you.</p>
+				<a class="home-button is-sea" href="https://www.linkedin.com/in/timothywjohnson/">Say hi on LinkedIn <span aria-hidden="true">↗</span></a>
+			</section>
+		</main>
 
-		<section class="feature section-grid" aria-labelledby="cycle-title">
-			<div>
-				<p class="kicker">Flagship project</p>
-				<h2 id="cycle-title">cycle is one proof point for auditable autonomy.</h2>
-				<p>
-					cycle is where I test the larger thesis: agentic systems only become useful when their work is bounded, observable, verifiable, and human-reviewable. SDLC is the proving ground; trustworthy autonomy is the point.
-				</p>
-			</div>
-			<div class="proof-list" aria-label="cycle capabilities">
-				<div><strong>Input</strong><span>issues, briefs, tracker tickets</span></div>
-				<div><strong>Workflow</strong><span>triage → plan → build → review → fix → verify</span></div>
-				<div><strong>Output</strong><span>reviewable commits, logs, docs, failure notes</span></div>
-				<div><strong>Why it matters</strong><span>agents need boundaries, evidence, and audit trails before teams can trust them</span></div>
-			</div>
-			<div class="link-row">
-				<a href="/projects/cycle/">Read the project page</a>
-				<a href="https://github.com/timothyjoh/cycle">View on GitHub</a>
-			</div>
-		</section>
-
-		<section class="section-grid" aria-labelledby="writing-title">
-			<p class="kicker">Writing</p>
-			<h2 id="writing-title">Curious Agents: field notes on trustworthy agentic systems.</h2>
-			<p class="section-copy">
-				I write about AI systems that remember, retrieve, reflect, verify, and improve — especially where agents meet real software delivery and human judgment.
-			</p>
-			<div class="card-grid">
-				<a class="card link-card" href="https://curiousagents.substack.com/p/the-agent-memory-problem-nobody-is">
-					<span>The Agent Memory Problem Nobody Is Solving</span>
-					<small>Why user relationships, context, and memory portability matter.</small>
-				</a>
-				<a class="card link-card" href="https://curiousagents.substack.com/p/experiments-in-building-an-automatic">
-					<span>Experiments in Building an Automatic Software Factory</span>
-					<small>What happens when agentic coding workflows meet actual process.</small>
-				</a>
-				<a class="card link-card" href="https://curiousagents.substack.com/p/12-hours-vs-2-weeks-what-i-learned">
-					<span>12 Hours vs. 2 Weeks</span>
-					<small>A candid look at AI-assisted rewrites and why “fast” is not the same as “shippable.”</small>
-				</a>
-			</div>
-		</section>
-
-		<section class="section-grid" aria-labelledby="proof-title">
-			<p class="kicker">Proof surfaces</p>
-			<h2 id="proof-title">Where to inspect the work.</h2>
-			<div class="card-grid three">
-				<a class="card link-card" href="https://github.com/timothyjoh">
-					<span>GitHub</span>
-					<small>Code, experiments, agentic-system tooling, and public project history.</small>
-				</a>
-				<a class="card link-card" href="https://github.com/timothyjoh/cc-pipeline">
-					<span>cc-pipeline</span>
-					<small>Archived predecessor to cycle and a useful record of lessons learned.</small>
-				</a>
-				<a class="card link-card" href="/profile.json">
-					<span>Machine-readable profile</span>
-					<small>Structured facts for agents, crawlers, and people who enjoy tidy metadata.</small>
-				</a>
-			</div>
-		</section>
-
-		<footer class="site-footer">
-			<p>Timothy Johnson · making agentic systems auditable enough to trust.</p>
+		<footer class="home-foot">
+			<span class="home-name">Tim Johnson</span>
 			<nav aria-label="Footer links">
 				<a href="https://github.com/timothyjoh">GitHub</a>
-				<a href="https://curiousagents.substack.com/">Substack</a>
+				<a href="https://curiousagents.substack.com/">Curious Agents</a>
 				<a href="https://www.linkedin.com/in/timothywjohnson/">LinkedIn</a>
 				<a href="https://x.com/timojhnsn">X</a>
+				<a href="/profile.json">profile.json</a>
 				<a href="/llms.txt">llms.txt</a>
 			</nav>
 		</footer>
-	</main>
+	</div>
+
+	<script is:inline>
+		// Scroll-driven scenes. Each .home-scene gets --p (0 to 1 as it enters the viewport)
+		// and --q (the reverse); home.css turns those into transforms. Without this script
+		// the CSS defaults show every picture in its finished state.
+		;(() => {
+			const scenes = [...document.querySelectorAll('.home-scene')]
+			const clamp = (x) => Math.min(1, Math.max(0, x))
+			let pending = false
+			function draw() {
+				pending = false
+				const h = innerHeight
+				const tops = scenes.map((el) => el.getBoundingClientRect().top)
+				scenes.forEach((el, i) => {
+					const y = tops[i]
+					// The three stations arrive one after another on wide screens only.
+					const delay = innerWidth > 760 ? Number(el.dataset.delay || 0) : 0
+					const t = clamp((1 - y / h - delay) / (el.classList.contains('home-sky') ? 0.55 : 0.45))
+					const p = t * t * (3 - 2 * t)
+					el.style.setProperty('--belt', clamp((1 - y / h) / 0.69))
+					el.style.setProperty('--p', p)
+					el.style.setProperty('--q', 1 - p)
+					el.style.setProperty('--travel', clamp(scrollY / h))
+				})
+			}
+			function schedule() {
+				if (!pending) {
+					pending = true
+					requestAnimationFrame(draw)
+				}
+			}
+			addEventListener('scroll', schedule, { passive: true })
+			addEventListener('resize', schedule)
+			addEventListener('load', schedule)
+			draw()
+		})()
+	</script>
 </Layout>
